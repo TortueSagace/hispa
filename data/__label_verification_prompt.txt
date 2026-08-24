@@ -1,0 +1,3 @@
+### Verified 10 by 10 with Gemini 2.5 Pro ###
+
+Read those ten abstracts, and find the corresponding questions in the provided JSON. Do the labels "true" and "false" factually match the information present in those abstracts?

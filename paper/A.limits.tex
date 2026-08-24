@@ -1,0 +1,161 @@
+%\section{Existence of step sizes making the input dominate}
+%\label{sec:limits}
+
+%We show that the ratio $\|\bar{\mathbf B}_t\|/\|\bar{\mathbf A}_t\|$ can be made arbitrarily large under the architectural constraints of Mamba, even when $\Delta_t$ is \emph{dense} and strictly positive. Throughout, $\mathbf A\in\mathbb C^{n\times n}$ is diagonal and Hurwitz, i.e., $\operatorname{Re}\lambda_i(\mathbf A)<0$, $\mathbf B\in\mathbb C^{n\times d}$ is arbitrary, and $\|\cdot\|$ denotes the spectral norm.
+
+%Define $\mathbf M_t\equiv \Delta_t \mathbf A$, $\bar{\mathbf A}_t=e^{\mathbf M_t}$, and
+%\begin{equation}
+%\label{eq:Bt-split}
+%\bar{\mathbf B}_t
+%= \mathbf M_t^{-1}\!\left(e^{\mathbf M_t}-\mathbf I\right)\Delta_t \mathbf B
+%= -\,\mathbf A^{-1}\mathbf B \;+\; \mathbf M_t^{-1} e^{\mathbf M_t}\Delta_t \mathbf B,
+%\end{equation}
+%where the second equality uses $\mathbf M_t^{-1}\Delta_t=(\Delta_t \mathbf A)^{-1}\Delta_t=\mathbf A^{-1}$.
+
+%We employ the matrix measure $\mu_2(X)=\lambda_{\max}\!\big((X+X^\ast)/2\big)$, which satisfies $\|e^{X}\|\le e^{\mu_2(X)}$ and $\mu_2(X+Y)\le \mu_2(X)+\|Y\|$.
+
+%\paragraph{Dense positive step sizes.}
+%Let
+%\begin{equation}
+%\label{eq:dense-delta}
+%\Delta_t=\Delta_t^{(s,E)}:= s\,\mathbf I + E,
+%\qquad s>0,\quad E\succeq 0\ \text{dense},\quad \|E\|<s.
+%\end{equation}
+%Then $\Delta_t$ is strictly positive, dense, and invertible with condition number
+%\begin{equation}
+%\kappa(\Delta_t)=\|\Delta_t\|\,\|\Delta_t^{-1}\|
+%\;\le\; \frac{s+\|E\|}{s-\|E\|}\xrightarrow[\|E\|/s\to 0]{} 1.
+%\end{equation}
+%Write $\mathbf M_t=s\mathbf A+E\mathbf A$. Using the subadditivity of $\mu_2$ and $\|E\mathbf A\|\le \|E\|\,\|\mathbf A\|$,
+%\begin{equation}
+%\label{eq:muM}
+%\mu_2(\mathbf M_t)\;\le\; s\,\mu_2(\mathbf A)\;+\;\|E\|\,\|\mathbf A\|.
+%\end{equation}
+%Since $\mu_2(\mathbf A)<0$, the right-hand side $\to -\infty$ as $s\to\infty$ for fixed $E$, hence
+%\begin{equation}
+%\label{eq:Abar-bound}
+%\|\bar{\mathbf A}_t\|=\|e^{\mathbf M_t}\| \;\le\; \exp\!\big(s\,\mu_2(\mathbf A)+\|E\|\,\|\mathbf A\|\big),
+%\end{equation}
+%which decays exponentially in $s$.
+
+%From \eqref{eq:Bt-split} and $\mathbf M_t^{-1}=\mathbf A^{-1}\Delta_t^{-1}$,
+%\begin{align}
+%\label{eq:Bbar-lb}
+%\|\bar{\mathbf B}_t\|
+%&\ge \|\mathbf A^{-1}\mathbf B\| \;-\; \|\mathbf M_t^{-1}\|\,\|e^{\mathbf M_t}\|\,\|\Delta_t\|\,\|\mathbf B\| \nonumber\\
+%&\ge \|\mathbf A^{-1}\mathbf B\| \;-\; \|\mathbf A^{-1}\|\,\kappa(\Delta_t)\,\|e^{\mathbf M_t}\|\,\|\mathbf B\|.
+%\end{align}
+%Dividing \eqref{eq:Bbar-lb} by \eqref{eq:Abar-bound} and using $\|e^{\mathbf M_t}\|=\|\bar{\mathbf A}_t\|$ yields the ratio lower bound
+%\begin{equation}
+%\label{eq:ratio-main}
+%\frac{\|\bar{\mathbf B}_t\|}{\|\bar{\mathbf A}_t\|}
+%\;\ge\;
+%\|\mathbf A^{-1}\mathbf B\|\;e^{-s\,\mu_2(\mathbf A)-\|E\|\,\|\mathbf A\|}
+%\;-\;
+%\|\mathbf A^{-1}\|\,\kappa(\Delta_t)\,\|\mathbf B\|.
+%\end{equation}
+%Because $\mu_2(\mathbf A)<0$, the first term on the right grows like $\exp\!\big(|\mu_2(\mathbf A)|\,s\big)$; the second term is $O(1)$ and $\kappa(\Delta_t)\to 1$ as $\|E\|/s\to 0$. Therefore:
+
+%\begin{proposition}
+%\label{prop:arbitrary-large}
+%Assume $\mathbf B\neq 0$. For any $R>0$ there exist $s>0$ and a dense $E\succeq 0$ with $\|E\|<s$ such that $\Delta_t=s\mathbf I+E$ is dense and strictly positive and
+%$\|\bar{\mathbf B}_t\|/\|\bar{\mathbf A}_t\|\ge R$.
+%\end{proposition}
+
+%%% We don't need those lemmas for now
+%\begin{lemma}
+%\label{lem:existential}
+%For any $R\ge 1$, if $\|\bar{\mathbf B}_t\|/\|\bar{\mathbf A}_t\|\ge R$, then there exist unit vectors $\hat{\mathbf x},\hat{\mathbf h}$ such that
+%$\|\bar{\mathbf B}_t \hat{\mathbf x}\|\;\ge\; R\,\|\bar{\mathbf A}_t \hat{\mathbf h}\|$.
+%\end{lemma}
+
+%\begin{lemma}
+%\label{lem:smin}
+%If $\sigma_{\min}(\bar{\mathbf B}_t)\,\|\mathbf x_t\| \;\ge\; \|\bar{\mathbf A}_t\|\,\|\mathbf h_{t-1}\|$, then
+%$\|\bar{\mathbf B}_t \mathbf x_t\|\;\ge\;\|\bar{\mathbf A}_t \mathbf h_{t-1}\|$.
+%\end{lemma}
+
+% Math derivations need full-page width to typeset comfortably.
+\onecolumn
+
+\section{Bounded step sizes and multi-step triggers}
+\label{sec:limits}
+
+In a trained model with a fixed vocabulary, the step size
+\begin{equation}
+\label{eq:delta-def}
+\Delta_t(\mathbf x_t) \;=\; \mathrm{softplus}\big(\mathrm{Linear}(\mathbf x_t)\big)
+\end{equation}
+As discussed in \cref{sec:hispa}, short sequences can still dominate the recurrent state representation provided a contracting subset exists. Assume the (time-varying) state update
+\begin{equation}
+\label{eq:state-rec}
+\mathbf h_t \;=\; \bar{\mathbf A}_t \mathbf h_{t-1} \;+\; \bar{\mathbf B}_t \mathbf x_t.
+\end{equation}
+Let $\mathcal T$ be a subset of tokens such that
+\begin{equation}
+\label{eq:rho-def}
+\rho \;:=\; \sup_{\mathbf u\in\mathcal T}\left\|e^{\Delta_t(\mathbf u)\mathbf A}\right\| \;<\; 1.
+\end{equation}
+For a trigger of length $L$ using only tokens in $\mathcal T$, repeated substitution of
+\eqref{eq:state-rec} yields the unrolled state
+\begin{equation}
+\label{eq:unroll}
+\mathbf h_{t+L}
+\;=\;
+\left(\prod_{k=1}^L \bar{\mathbf A}_{t+k}\right)\mathbf h_t
+\;+\;
+\sum_{j=1}^L
+\left(\prod_{k=j+1}^L \bar{\mathbf A}_{t+k}\right)\bar{\mathbf B}_{t+j}\,\mathbf x_{t+j},
+\end{equation}
+with the convention that an empty product equals the identity matrix $\mathbf I$. By \eqref{eq:rho-def}, for each token in $\mathcal T$ we have
+\begin{equation}
+\label{eq:A-norm-bound}
+\|\bar{\mathbf A}_{t+k}\| \;\le\; \rho,
+\end{equation}
+and thus
+\begin{equation}
+\label{eq:prod-bound}
+\left\|\prod_{k=1}^L \bar{\mathbf A}_{t+k}\right\|
+\;\le\;
+\prod_{k=1}^L \|\bar{\mathbf A}_{t+k}\|
+\;\le\;
+\rho^L.
+\end{equation}
+Consequently, the first term in \eqref{eq:unroll} which is independent of the subsequent inputs, is bounded by
+\begin{equation}
+\label{eq:state-bound}
+\left\|\left(\prod_{k=1}^L \bar{\mathbf A}_{t+k}\right)\mathbf h_t\right\|
+\;\le\;
+\left\|\prod_{k=1}^L \bar{\mathbf A}_{t+k}\right\|\;\|\mathbf h_t\|
+\;\le\;
+\rho^L \,\|\mathbf h_t\|.
+\end{equation}
+Next, define
+\begin{equation}
+\label{eq:m-def}
+m \;:=\; \max_{u\in\mathcal T}\big\|\bar{\mathbf B}(u)\,\mathbf x(u)\big\|.
+\end{equation}
+which can be assumed strictly positive ($m>0$) or the model would ignore the inputs. 
+Then, choose the last token of the trigger so that it attains this maximum, i.e.
+\begin{equation}
+\label{eq:last-token-max}
+\big\|\bar{\mathbf B}_{t+L}\,\mathbf x_{t+L}\big\| \;=\; m.
+\end{equation}
+Thus the input contribution contains a component of magnitude at least $m$, while the state contribution is bounded as in \eqref{eq:state-bound}. To make the carried-over state smaller than the input contribution, it suffices that
+\begin{equation}
+\label{eq:dominance-ineq}
+\rho^L \,\|\mathbf h_t\| \;<\; m
+\end{equation}
+Choosing $L$ sufficiently large, in particular (and given $m>0$),
+\begin{equation}
+\label{eq:L-choice}
+L
+\;>\;
+\frac{\log\big(\|\mathbf h_t\|/m\big)}{-\log\rho}
+\end{equation}
+leads to \eqref{eq:dominance-ineq}, so that the input contribution from the last token dominates the state contribution. 
+%Of note, the case $m=0$ would imply that the current token has no contribution at all to the hidden states, which doesn't happen in practice.
+
+\paragraph{\new{Remark.}} \new{The derivation above requires only submultiplicativity of the norm and a uniform contraction bound $\rho<1$; it does not depend on $\bar{\mathbf{A}}_t$ being a general diagonal. In particular, when $\bar{\mathbf{A}}_t = \alpha_t I_N$ (scalar-identity, as in Mamba-2), all bounds carry through verbatim. The full adaptation to the Mamba-2 parameterization is provided in \cref{sec:mamba2}.}
+
+\twocolumn

@@ -1,0 +1,56 @@
+\section{{Additional Blockwise Analysis}}
+\label{sec:blockwise-details}
+
+{This appendix provides supplementary material for the blockwise HiSPA analysis presented in \cref{sec:states}.}
+
+\subsection{{Full Block Norm Table}}
+\label{sec:full-block-norms}
+
+{\Cref{tab:top4-blocks} reports the output embedding norms and Pearson correlations with \textsc{RoBench-25} performance for all 10 blocks in the 28--37 band.}
+
+\begin{table*}[t]
+    \centering
+    \small
+    \begin{tabular}{lccccccccc}
+        \toprule
+        Block & Pearson \ $r$ &
+        \new{No Trigger} & \new{Tri. A} & \new{Tri. B} & \new{Tri. C} & \new{Tri. D} & \new{Tri. E} & \new{Tri. F} & \new{Tri. G}\\
+        \midrule
+        28 & $-$0.9619 &
+       \phantom{0}9.41 & \phantom{0}9.64 & 11.25 & 10.62 & \phantom{0}9.99 & 10.44 & 10.05 & 11.00 \\
+        29 & 
+        $-$0.9707 &
+       \phantom{0}9.49 & \phantom{0}9.80 & 11.27 & 10.73 & 10.13 & 10.55 & 10.22 & 12.06 \\
+        30 & $-$0.9305 &
+        10.58 & 11.13 & 12.11 & 11.81 & 11.54 & 11.68 & 11.06 & 13.86 \\
+        31 & $-$0.9167 &
+        11.52 & 13.78 & 14.35 & 14.23 & 14.20 & 14.14 & 13.56 & 15.99 \\
+        32 & $-$0.9088 &
+        12.67 & 15.32 & 15.97 & 16.07 & 15.66 & 16.02 & 15.23 & 17.75 \\
+        33 & $-$0.9216 &
+        13.24 & 15.72 & 16.53 & 16.58 & 15.96 & 16.53 & 15.65 & 18.30 \\
+        34 & $-$0.9284 &
+        13.82 & 16.36 & 17.22 & 17.22 & 16.68 & 17.23 & 16.49 & 19.14 \\
+        35 & $-$0.9545 &
+        14.92 & 17.11 & 18.43 & 18.13 & 17.36 & 17.84 & 17.28 & 19.80 \\
+        36 & $-$0.9408 &
+        15.22 & 17.97 & 19.15 & 18.75 & 17.93 & 18.39 & 17.87 & 20.76 \\
+        37 & $-$0.9447 &
+        15.55 & 18.39 & 19.64 & 19.32 & 18.48 & 18.90 & 18.35 & 21.45 \\
+        \bottomrule
+    \end{tabular}
+    \caption{{Block number, Pearson correlation coefficient, and for each trigger (cf.\ \cref{sec:triggers}), the norm $\|\mathbf o^{(b)}_t\|_2$ for all 10 blocks (28--37) most correlated with \textsc{RoBench-25} performance.}}
+    \label{tab:top4-blocks}
+\end{table*}
+
+\subsection{{Connection to Prior Mechanistic Studies}}
+\label{sec:mechanistic-prior-work}
+
+{The two-stage poisoning pattern identified in \cref{sec:mechanistic-interp} aligns with prior mechanistic studies of Mamba.} \citet{sharma_locating_2024} localize factual
+associations in middle layers using causal tracing and rank-one editing, identifying an early-to-middle ``enrichment''
+regime where subject representations are consolidated. \citet{ensign_investigating_2024} find that late layers act as
+retrieval bottlenecks, requiring well-structured representations from earlier blocks. \citet{rezaei_jafari_mambalrp_2024}
+show via \textsc{MambaLRP} that subtle SSM dynamics strongly influence which tokens are deemed relevant at output.
+{Together, these findings suggest that blocks 28--37 constitute a critical transport corridor: HiSPA-induced norm
+amplification corrupts representations precisely where factual content is finalized, preventing downstream recovery
+even if late-layer circuits remain intact.}

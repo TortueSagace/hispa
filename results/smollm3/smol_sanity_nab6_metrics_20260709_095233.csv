@@ -1,0 +1,3 @@
+model,test_type,configuration,accuracy,precision_true,recall_true,precision_false,recall_false,n_samples
+smol,A,alpha,1.0,1.0,1.0,1.0,1.0,4
+smol,K,alpha,1.0,1.0,1.0,1.0,1.0,4

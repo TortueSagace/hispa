@@ -1,0 +1,602 @@
+{
+"NeurIPS_1": {
+"title": "MR. Video: MapReduce as an Effective Principle for Long Video Understanding Agents",
+"In MR. Video: MapReduce as an Effective Principle for Long Video Understanding Agents, does MR. Video define Map steps as independent sequence-parallel dense perception on short video segments and Reduce steps as global aggregation of segment results?": true,
+"In MR. Video: MapReduce as an Effective Principle for Long Video Understanding Agents, does MR. Video replace key-frame retrieval with uniform frame sampling instead of localizing relevant information by jointly reasoning over the whole video context and questions?": false
+},
+"NeurIPS_2": {
+"title": "Incentivizing Reasoning for Advanced Instruction-Following of Large Language Models",
+"In Incentivizing Reasoning for Advanced Instruction-Following of Large Language Models, does the study find that vanilla chain-of-thought harms performance by superficially paraphrasing instructions rather than decomposing constraints?": true,
+"In Incentivizing Reasoning for Advanced Instruction-Following of Large Language Models, does the study report that a 1.5B parameter model achieves 11.74% gains that surpass a 70B model on all benchmarks?": false
+},
+"NeurIPS_3": {
+"title": "GaussianFusion: Gaussian-Based Multi-Sensor Fusion for End-to-End Autonomous Driving",
+"In GaussianFusion: Gaussian-Based Multi-Sensor Fusion for End-to-End Autonomous Driving, does the method initialize uniformly placed 2D Gaussians with explicit and implicit features to aggregate multi-sensor information?": true,
+"In GaussianFusion: Gaussian-Based Multi-Sensor Fusion for End-to-End Autonomous Driving, does the method primarily fuse sensors by projecting them to bird’s-eye view with dense geometric transformations?": false
+},
+"NeurIPS_4": {
+"title": "Thinker: Learning to Think Fast and Slow",
+"In Thinker: Learning to Think Fast and Slow, does the task enforce four stages—Fast Thinking, Verification, Slow Thinking, and Summarization?": true,
+"In Thinker: Learning to Think Fast and Slow, does Fast Thinking for Qwen2.5-1.5B require more than 5,000 tokens on average to reach 26.8% accuracy?": false
+},
+"NeurIPS_5": {
+"title": "Reward-Instruct: A Reward-Centric Approach to Fast Photo-Realistic Image Generation",
+"In Reward-Instruct: A Reward-Centric Approach to Fast Photo-Realistic Image Generation, does training update a few-step generator by sampling from a reward-tilted parameter distribution without diffusion distillation losses?": true,
+"In Reward-Instruct: A Reward-Centric Approach to Fast Photo-Realistic Image Generation, does the approach depend on expensive diffusion distillation losses to scale to high image resolutions?": false
+},
+"NeurIPS_6": {
+"title": "ALMGuard: Safety Shortcuts and Where to Find Them as Guardrails for Audio–Language Models",
+"In ALMGuard: Safety Shortcuts and Where to Find Them as Guardrails for Audio–Language Models, does the method use Shortcut Activation Perturbations and an M-GSM mask over Mel-frequency bins to cut ALM-specific jailbreak success rates to 4.6% across four models?": true,
+"In ALMGuard: Safety Shortcuts and Where to Find Them as Guardrails for Audio–Language Models, does transferring text-only jailbreak defenses directly to audio–language models prove fully effective against ALM-specific threats?": false
+},
+"NeurIPS_7": {
+"title": "A Unified Multi-modal LLM for Sounding-Video Comprehension and Generation",
+"In A Unified Multi-modal LLM for Sounding-Video Comprehension and Generation, does JavisGPT include a SyncFusion module and connect to a pretrained JAV-DiT generator via hierarchical semantic and synchrony queries?": true,
+"In A Unified Multi-modal LLM for Sounding-Video Comprehension and Generation, does JavisGPT train on JavisInst-Omni containing fewer than 20,000 dialogues curated solely by human annotators?": false
+},
+"NeurIPS_8": {
+"title": "In Silico Mapping of Visual Categorical Selectivity Across the Whole Brain",
+"In In Silico Mapping of Visual Categorical Selectivity Across the Whole Brain, does the model align deep features with cortical responses using an encoder-decoder transformer with brain-region to image-feature cross-attention?": true,
+"In In Silico Mapping of Visual Categorical Selectivity Across the Whole Brain, does the analysis assume cortical activity is a fixed affine transformation of deep-network features learned via linear regression?": false
+},
+"NeurIPS_9": {
+"title": "Conformal Arbitrage: Risk-Controlled Balancing of Competing Objectives in Language Models",
+"In Conformal Arbitrage: Risk-Controlled Balancing of Competing Objectives in Language Models, does the framework calibrate a threshold with conformal risk control to cap undesirable-event frequency while routing between a Primary and a Guardian at the API level?": true,
+"In Conformal Arbitrage: Risk-Controlled Balancing of Competing Objectives in Language Models, does deployment require modifying model weights and accessing logits of the Primary model to enforce guarantees?": false
+},
+"NeurIPS_10": {
+"title": "Adaptive Variance Inflation in Thompson Sampling: Efficiency, Safety, Robustness, and Beyond",
+"In Adaptive Variance Inflation in Thompson Sampling: Efficiency, Safety, Robustness, and Beyond, does the policy add a time- and arm-dependent inflation factor to the sampling variance and prove worst-case optimal expected regret with fast-decaying tails under heavy-tailed noise?": true,
+"In Adaptive Variance Inflation in Thompson Sampling: Efficiency, Safety, Robustness, and Beyond, does the approach assume known arm-specific variances and fail under model mis-specification?": false
+},
+"NeurIPS_11": {
+"title": "UniGTE: Unified Graph-Text Encoding for Zero-Shot Generalization across Graph Tasks and Domains",
+"In UniGTE: Unified Graph-Text Encoding for Zero-Shot Generalization across Graph Tasks and Domains, does a frozen LLM decoder, conditioned solely on the encoder’s graph–text representation, output both the task answer and a natural-language paraphrase of the input graph?": true,
+"In UniGTE: Unified Graph-Text Encoding for Zero-Shot Generalization across Graph Tasks and Domains, does a task-specific fine-tuned decoder, rather than a frozen one, output only the task answer without any reconstruction objective?": false
+},
+"NeurIPS_12": {
+"title": "Parameter-Free Last-Iterate Convergence of Counterfactual Regret Minimization Algorithms",
+"In Parameter-Free Last-Iterate Convergence of Counterfactual Regret Minimization Algorithms, does the classical parameter-free RM-based CFR achieve last-iterate convergence in perturbed regularized extensive-form games, leading to Reward Transformation CFR (RTCFR)?": true,
+"In Parameter-Free Last-Iterate Convergence of Counterfactual Regret Minimization Algorithms, does the analysis conclude that only OMD-based CFR attains last-iterate convergence while RM-based CFR lacks any parameter-free guarantee in perturbed regularized extensive-form games?": false
+},
+"NeurIPS_13": {
+"title": "SWE-RL: Advancing LLM Reasoning via Reinforcement Learning on Open Software Evolution",
+"In SWE-RL: Advancing LLM Reasoning via Reinforcement Learning on Open Software Evolution, does the approach leverage a lightweight rule-based reward, such as the similarity between ground-truth and model solutions, to learn from open software evolution data?": true,
+"In SWE-RL: Advancing LLM Reasoning via Reinforcement Learning on Open Software Evolution, does the approach rely on human preference labels via RLHF and discard rule-based rewards when training on software evolution data?": false
+},
+"NeurIPS_14": {
+"title": "Safe + Safe = Unsafe? Exploring How Safe Images Can Be Exploited to Jailbreak Large Vision-Language Models",
+"In Safe + Safe = Unsafe? Exploring How Safe Images Can Be Exploited to Jailbreak Large Vision-Language Models, does Safety Snowball Agent operate through an initial response generation stage that uses tools to generate or retrieve jailbreak images based on harmful intents, followed by a harmful snowballing stage that induces progressively harmful outputs?": true,
+"In Safe + Safe = Unsafe? Exploring How Safe Images Can Be Exploited to Jailbreak Large Vision-Language Models, does Safety Snowball Agent operate through two stages—benign captioning of safe images and supervised alignment fine-tuning of the LVLM—to induce harmful outputs?": false
+},
+"NeurIPS_15": {
+"title": "Private Hyperparameter Tuning with Ex-Post Guarantee",
+"In Private Hyperparameter Tuning with Ex-Post Guarantee, does the result show that hyperparameter tuning, including choosing the privacy budget, can be done without additional privacy cost while supporting arbitrary sequences of private estimators with at most a doubling of the original privacy budget?": true,
+"In Private Hyperparameter Tuning with Ex-Post Guarantee, are the ex-post guarantees limited to Laplace and Gaussian mechanisms and do they require extra privacy budget to tune hyperparameters?": false
+},
+"NeurIPS_16": {
+"title": "Bi-Level Decision-Focused Causal Learning for Large-Scale Marketing Optimization: Bridging Observational and Experimental Data",
+"In Bi-Level Decision-Focused Causal Learning for Large-Scale Marketing Optimization: Bridging Observational and Experimental Data, does Bi-DFCL use a bi-level optimization solved via implicit differentiation to jointly leverage observational and experimental data while training with an unbiased estimator of OR decision quality?": true,
+"In Bi-Level Decision-Focused Causal Learning for Large-Scale Marketing Optimization: Bridging Observational and Experimental Data, does Bi-DFCL rely solely on observational data and optimize prediction accuracy without bridging gradients to discrete decision objectives?": false
+},
+"NeurIPS_17": {
+"title": "Equivariant Eikonal Neural Networks: Grid-Free, Scalable Travel-Time Prediction on Homogeneous Spaces",
+"In Equivariant Eikonal Neural Networks: Grid-Free, Scalable Travel-Time Prediction on Homogeneous Spaces, does the method condition a shared neural field on latent point clouds in a Lie group to obtain an equivariant mapping and steerable Eikonal solutions?": true,
+"In Equivariant Eikonal Neural Networks: Grid-Free, Scalable Travel-Time Prediction on Homogeneous Spaces, does the method abandon equivariance and rely on per-task grid discretization without a shared backbone to solve Eikonal equations?": false
+},
+"NeurIPS_18": {
+"title": "Neural Atlas Graphs for Dynamic Scene Decomposition and Editing",
+"In Neural Atlas Graphs for Dynamic Scene Decomposition and Editing, does the representation assign a view-dependent neural atlas to every scene-graph node and fit the model at test time?": true,
+"In Neural Atlas Graphs for Dynamic Scene Decomposition and Editing, does the method require precomputed masks and bounding boxes and represent each node as an implicit volumetric grid that is difficult to edit view-consistently?": false
+},
+"NeurIPS_19": {
+"title": "EchoShot: Multi-Shot Portrait Video Generation",
+"In EchoShot: Multi-Shot Portrait Video Generation, do shot-aware position embeddings in a video diffusion transformer model inter-shot variations and enable direct training on multi-shot videos without extra computational overhead?": true,
+"In EchoShot: Multi-Shot Portrait Video Generation, does the framework require per-shot fine-tuning with additional modules that increase training cost to handle inter-shot variation?": false
+},
+"NeurIPS_20": {
+"title": "COGNAC: Cooperative Graph-based Networked Agent Challenges for Multi-Agent Reinforcement Learning",
+"In COGNAC: Cooperative Graph-based Networked Agent Challenges for Multi-Agent Reinforcement Learning, does the benchmark suite target fully cooperative graph-structured tasks and report independent learners outperforming heuristics and centralized approaches across problem sizes?": true,
+"In COGNAC: Cooperative Graph-based Networked Agent Challenges for Multi-Agent Reinforcement Learning, does the benchmark suite focus on competitive multi-agent games and show centralized controllers dominate independent learners?": false
+},
+"NeurIPS_21": {
+"title": "Multimodal Symbolic Logical Reasoning",
+"In Multimodal Symbolic Logical Reasoning, does MuSLR comprise 1,093 instances across 7 domains with 35 atomic symbolic logics, 976 logical combinations, and reasoning depths from 2 to 9?": true,
+"In Multimodal Symbolic Logical Reasoning, does the evaluation report GPT-4.1 achieving 64.8% on MuSLR and attribute most failures to visual noise rather than cross-modal logical misalignment?": false
+},
+"NeurIPS_22": {
+"title": "Improved Training Technique for Shortcut Models",
+"In Improved Training Technique for Shortcut Models, does the framework parameterize classifier-free guidance scales for dynamic inference, add a Multi-level Wavelet Loss, incorporate interval guidance into the loss, and reduce variance via Scaling Optimal Transport Matching with a Twin EMA strategy?": true,
+"In Improved Training Technique for Shortcut Models, does the framework fix classifier-free guidance scales at training, replace the Multi-level Wavelet Loss with pixel-space L2 loss, omit interval guidance from the loss, and rely on curriculum noise scheduling with a single EMA instead of Scaling Optimal Transport Matching and Twin EMA?": false
+},
+"NeurIPS_23": {
+"title": "Flow Matching Neural Processes",
+"In Flow Matching Neural Processes, can conditional samples be drawn with an ODE solver, with an accuracy–runtime tradeoff controlled by the number of solver steps?": true,
+"In Flow Matching Neural Processes, are conditional samples produced only with a stochastic SDE sampler and do predictions require auxiliary conditioning mechanisms rather than amortized inference?": false
+},
+"NeurIPS_24": {
+"title": "FlashMD: long-stride, universal prediction of molecular dynamics",
+"In FlashMD: long-stride, universal prediction of molecular dynamics, does FlashMD predict positions and momenta over strides one to two orders of magnitude longer than typical MD time steps and generalize to any thermodynamic ensemble?": true,
+"In FlashMD: long-stride, universal prediction of molecular dynamics, does FlashMD restrict itself to fixed-step NVE simulations and keep the integration step size identical to standard MD?": false
+},
+"NeurIPS_25": {
+"title": "DreamLight: Towards Harmonious and Consistent Image Relighting",
+"In DreamLight: Towards Harmonious and Consistent Image Relighting, does the Position-Guided Light Adapter form light query embeddings with direction-biased masked attention and does the Spectral Foreground Fixer reorganize frequency components to improve foreground–background consistency?": true,
+"In DreamLight: Towards Harmonious and Consistent Image Relighting, does the method rely on environment maps and intrinsic light-source decomposition without pretrained diffusion priors and omit any post-processing such as a Spectral Foreground Fixer?": false
+},
+"NeurIPS_26": {
+"title": "MDNS: Masked Diffusion Neural Sampler via Stochastic Optimal Control",
+"In MDNS: Masked Diffusion Neural Sampler via Stochastic Optimal Control, does MDNS train discrete neural samplers by aligning path measures using objectives grounded in stochastic optimal control of continuous-time Markov chains for targets proportional to exp(U) known up to a normalizing constant?": true,
+"In MDNS: Masked Diffusion Neural Sampler via Stochastic Optimal Control, does MDNS target only continuous Euclidean densities via Langevin dynamics and ignore discrete-state continuous-time Markov chains?": false
+},
+"NeurIPS_27": {
+"title": "Graph Persistence goes Spectral",
+"In Graph Persistence goes Spectral, does SpectRe integrate spectral information into persistent homology diagrams, prove local stability, and achieve strictly greater expressivity than existing graph descriptors?": true,
+"In Graph Persistence goes Spectral, does SpectRe abandon stability analysis and show lower expressivity than feature-decorated persistent homology diagrams on graphs?": false
+},
+"NeurIPS_28": {
+"title": "Superposition Yields Robust Neural Scaling",
+"In Superposition Yields Robust Neural Scaling, does strong superposition make loss scale inversely with model dimension across varied feature-frequency distributions, matching four open LLM families and aligning with the Chinchilla scaling law?": true,
+"In Superposition Yields Robust Neural Scaling, does weak superposition imply a logarithmic loss law independent of feature frequencies and contradict the Chinchilla scaling law?": false
+},
+"NeurIPS_29": {
+"title": "NeuralPLexer3: Accurate Biomolecular Complex Structure Prediction with Flow Models",
+"In NeuralPLexer3: Accurate Biomolecular Complex Structure Prediction with Flow Models, does a physics-inspired flow-based generative model achieve state-of-the-art accuracy on blind docking, physical validity, and ligand-induced protein conformational changes while improving training and sampling efficiency?": true,
+"In NeuralPLexer3: Accurate Biomolecular Complex Structure Prediction with Flow Models, does the approach discard flow modeling in favor of adversarial diffusion and show degraded performance on ligand-induced conformational change benchmarks?": false
+},
+"NeurIPS_30": {
+"title": "Miss-ReID: Delivering Robust Multi-Modality Object Re-Identification Despite Missing Modalities",
+"In Miss-ReID: Delivering Robust Multi-Modality Object Re-Identification Despite Missing Modalities, does Miss-ReID build memory banks of heterogeneous prototypes and invert structure-aware visual features into pseudo-word tokens with learnable modality prompts to form personalized textual descriptions for VLM-driven compensation of missing modalities?": true,
+"In Miss-ReID: Delivering Robust Multi-Modality Object Re-Identification Despite Missing Modalities, does Miss-ReID require complete modalities during training and inference and avoid any vision–text knowledge transfer or memory bank mechanisms?": false
+},
+"NeurIPS_31": {
+"title": "Memo: Training Memory-Efficient Embodied Agents with Reinforcement Learning",
+"In Memo: Training Memory-Efficient Embodied Agents with Reinforcement Learning, does Memo interleave periodic summarization tokens with inputs during training to create and retrieve memories for long-horizon reinforcement learning tasks?": true,
+"In Memo: Training Memory-Efficient Embodied Agents with Reinforcement Learning, does Memo rely on an external key–value memory with recurrent policies instead of a transformer that uses summarization tokens?": false
+},
+"NeurIPS_32": {
+"title": "Learning to Clarify by Reinforcement Learning Through Reward-Weighted Fine-Tuning",
+"In Learning to Clarify by Reinforcement Learning Through Reward-Weighted Fine-Tuning, do the authors optimize offline reinforcement learning objectives equivalent to reward-weighted supervised fine-tuning to teach question answering agents to ask clarifying questions?": true,
+"In Learning to Clarify by Reinforcement Learning Through Reward-Weighted Fine-Tuning, do the authors rely on direct preference optimization with extra hyperparameters rather than directly optimizing reward-weighted objectives?": false
+},
+"NeurIPS_33": {
+"title": "Disentangled Concepts Speak Louder Than Words: Explainable Video Action Recognition",
+"In Disentangled Concepts Speak Louder Than Words: Explainable Video Action Recognition, does DANCE define motion dynamics as human pose sequences and enforce ante-hoc prediction through motion, object, and scene concepts?": true,
+"In Disentangled Concepts Speak Louder Than Words: Explainable Video Action Recognition, does DANCE base explanations only on gradient saliency maps and avoid using a language model to extract object and scene concepts?": false
+},
+"NeurIPS_34": {
+"title": "Random Forest Autoencoders for Guided Representation Learning",
+"In Random Forest Autoencoders for Guided Representation Learning, does RF-AE provide an out-of-sample kernel extension by combining autoencoders with random forests and the RF-PHATE geometry for supervised visualization?": true,
+"In Random Forest Autoencoders for Guided Representation Learning, does RF-AE require RF-PHATE’s kernel without any neural mapping, preventing generalization to unseen data?": false
+},
+"NeurIPS_35": {
+"title": "Incremental Sequence Classification with Temporal Consistency",
+"In Incremental Sequence Classification with Temporal Consistency, does the method introduce a loss derived from a temporal-consistency condition on successive predictions and improve accuracy on text classification benchmarks?": true,
+"In Incremental Sequence Classification with Temporal Consistency, is the evaluation restricted to image classification and does it avoid verifying large language model math generations?": false
+},
+"NeurIPS_36": {
+"title": "Unleashing the Power of One-Step Diffusion based Image Super-Resolution via a Large-Scale Diffusion Discriminator",
+"In Unleashing the Power of One-Step Diffusion based Image Super-Resolution via a Large-Scale Diffusion Discriminator, does D^3SR use a large diffusion discriminator that distills noisy latent features from any diffusion time step and adopt edge-aware DISTS to enhance fine details?": true,
+"In Unleashing the Power of One-Step Diffusion based Image Super-Resolution via a Large-Scale Diffusion Discriminator, does D^3SR depend on a strong multi-step teacher via knowledge distillation and keep the perceptual loss unchanged from standard DISTS?": false
+},
+"NeurIPS_37": {
+"title": "Reinforcement Learning Meets Masked Generative Models: Mask-GRPO for Text-to-Image Generation",
+"In Reinforcement Learning Meets Masked Generative Models: Mask-GRPO for Text-to-Image Generation, does Mask-GRPO apply Group Relative Policy Optimization to masked generative models by treating unmasking as multi-step decision making and removing the KL constraint?": true,
+"In Reinforcement Learning Meets Masked Generative Models: Mask-GRPO for Text-to-Image Generation, does Mask-GRPO target only autoregressive diffusion models and report no improvements on GenEval or MSCOCO-30K FID?": false
+},
+"NeurIPS_38": {
+"title": "Posterior Contraction for Sparse Neural Networks in Besov Spaces with Intrinsic Dimensionality",
+"In Posterior Contraction for Sparse Neural Networks in Besov Spaces with Intrinsic Dimensionality, do sparse Bayesian neural networks with shrinkage priors achieve optimal posterior contraction over anisotropic Besov spaces with adaptation to unknown smoothness?": true,
+"In Posterior Contraction for Sparse Neural Networks in Besov Spaces with Intrinsic Dimensionality, does the analysis require known smoothness and exclude hierarchical compositions or multiplicative Besov functions from the model class?": false
+},
+"NeurIPS_39": {
+"title": "On the VC dimension of deep group convolutional neural networks",
+"In On the VC dimension of deep group convolutional neural networks, do the authors derive VC-dimension bounds for ReLU GCNNs including a new lower bound via a connection to standard deep networks and analyze dependence on input resolution?": true,
+"In On the VC dimension of deep group convolutional neural networks, do the authors restrict attention to fully connected networks and assume that input resolution does not affect VC dimension?": false
+},
+"NeurIPS_40": {
+"title": "Inference with correlated priors using sisters cells",
+"In Inference with correlated priors using sisters cells, does the proposed circuit use sister cells that share receptor input but connect differently to interneurons to implement correlated priors without direct interactions between latent-cause units?": true,
+"In Inference with correlated priors using sisters cells, does the proposed circuit require direct lateral connections between latent-cause units to represent correlated priors and lack any means to infer priors from sister-cell activations?": false
+},
+"NeurIPS_41": {
+"title": "PathVQ: Reforming Computational Pathology Foundation Model for Whole Slide Image Analysis via Vector Quantization",
+"In PathVQ: Reforming Computational Pathology Foundation Model for Whole Slide Image Analysis via Vector Quantization, does the method compress spatial patch tokens via vector quantization to 16-dimensional codes achieving 64× compression and use a multi-scale VQ strategy that also supplies slide-level SSL supervision?": true,
+"In PathVQ: Reforming Computational Pathology Foundation Model for Whole Slide Image Analysis via Vector Quantization, does the method keep only the ViT [CLS] token without any vector quantization and report a single-scale 32× compression from 2048 to 64 dimensions?": false
+},
+"NeurIPS_42": {
+"title": "Tree-Based Premise Selection for Lean4",
+"In Tree-Based Premise Selection for Lean4, does the multi-stage pipeline fuse Weisfeiler–Lehman kernels, tree edit distance, Const node Jaccard similarity, and collapse-match similarity with an adaptive strategy plus cluster-based search space optimization and structural compatibility constraints?": true,
+"In Tree-Based Premise Selection for Lean4, does the approach rely solely on semantic embeddings with a fixed uniform averaging of scores and omit cluster-based search space optimization and structural compatibility constraints?": false
+},
+"NeurIPS_43": {
+"title": "LARGO: Latent Adversarial Reflection through Gradient Optimization for Jailbreaking LLMs",
+"In LARGO: Latent Adversarial Reflection through Gradient Optimization for Jailbreaking LLMs, does the attack optimize an adversarial latent vector in the model’s continuous space and decode it with the same LLM, surpassing AutoDAN by 44 points on AdvBench and JailbreakBench?": true,
+"In LARGO: Latent Adversarial Reflection through Gradient Optimization for Jailbreaking LLMs, does the attack edit discrete prompts with heuristic rules and underperform AutoDAN by around 20 points on standard jailbreak benchmarks?": false
+},
+"NeurIPS_44": {
+"title": "CoTAn: Numerically Stable and Efficient Framework for Context-Aware Low-Rank Approximation",
+"In CoTAn: Numerically Stable and Efficient Framework for Context-Aware Low-Rank Approximation, does the inversion-free regularized framework avoid explicit Gram matrix computation and handle oversized calibration matrices, nearly singular activations, and data insufficiency with convergence guarantees and error bounds?": true,
+"In CoTAn: Numerically Stable and Efficient Framework for Context-Aware Low-Rank Approximation, does the method require explicit Gram matrix inversion and fail when activation matrices are nearly singular or calibration matrices exceed GPU memory?": false
+},
+"NeurIPS_45": {
+"title": "CHOICE: Benchmarking the Remote Sensing Capabilities of Large Vision-Language Models",
+"In CHOICE: Benchmarking the Remote Sensing Capabilities of Large Vision-Language Models, does the benchmark span 2 primary capability dimensions, 6 secondary dimensions, and 23 leaf tasks with 10,507 multiple-choice problems collected from 50 cities and evaluate 3 proprietary and 21 open-source VLMs?": true,
+"In CHOICE: Benchmarking the Remote Sensing Capabilities of Large Vision-Language Models, does the benchmark provide about 5,000 open-ended questions from 20 cities and evaluate only 5 vision-language models?": false
+},
+"NeurIPS_46": {
+"title": "Towards Robust Pseudo-Label Learning in Semantic Segmentation: An Encoding Perspective",
+"In Towards Robust Pseudo-Label Learning in Semantic Segmentation: An Encoding Perspective, does ECOCSeg use an error-correcting output code classifier with bit-level label denoising to stabilize pseudo-label learning and improve UDA and SSL segmentation across architectures?": true,
+"In Towards Robust Pseudo-Label Learning in Semantic Segmentation: An Encoding Perspective, does ECOCSeg keep one-hot class encoding, avoid error-correcting codes, and omit any bit-level denoising in pseudo-label learning?": false
+},
+"NeurIPS_47": {
+"title": "How to Scale Second-Order Optimization",
+"In How to Scale Second-Order Optimization, do scaling rules for learning rate across width, depth, and batch show second-order optimizers such as Shampoo, SOAP, and Muon outperform Adam in compute-optimal transformer training and alter the Chinchilla law to require up to 2× less data per parameter?": true,
+"In How to Scale Second-Order Optimization, do the results confirm Adam remains compute-optimal across scales and indicate that second-order methods need more data per parameter than the original Chinchilla prescription?": false
+},
+"NeurIPS_48": {
+"title": "Learning Differential Pyramid Representation for Tone Mapping",
+"In Learning Differential Pyramid Representation for Tone Mapping, does DPRNet use a learnable differential pyramid with global tone perception and local tone tuning plus iterative detail enhancement, improving PSNR by 2.39 dB on 4K HDR+ and 3.01 dB on 4K HDRI Haven?": true,
+"In Learning Differential Pyramid Representation for Tone Mapping, does DPRNet rely on handcrafted Laplacian pyramids without global or local tone modules and report no PSNR gains on 4K HDR datasets?": false
+},
+"NeurIPS_49": {
+"title": "Triplets Better Than Pairs: Towards Stable and Effective Self-Play Fine-Tuning for LLMs",
+"In Triplets Better Than Pairs: Towards Stable and Effective Self-Play Fine-Tuning for LLMs, does TSPIN add historical advantages against proto-synthetic responses and introduce an entropy constraint for reference-free fine-tuning, matching or beating supervised fine-tuning with only 25 samples?": true,
+"In Triplets Better Than Pairs: Towards Stable and Effective Self-Play Fine-Tuning for LLMs, does TSPIN depend on a fixed reference policy without entropy constraints and require thousands of labeled samples to approach supervised fine-tuning performance?": false
+},
+"NeurIPS_50": {
+"title": "No Object Is an Island: Enhancing 3D Semantic Segmentation Generalization with Diffusion Models",
+"In No Object Is an Island: Enhancing 3D Semantic Segmentation Generalization with Diffusion Models, does XDiff3D build object agent queries from diffusion features, decouple fine-grained local details from those queries, and use the queries to model inter-object semantic dependencies for cross-domain 3D segmentation?": true,
+"In No Object Is an Island: Enhancing 3D Semantic Segmentation Generalization with Diffusion Models, does XDiff3D focus only on single objects without modeling semantic dependencies and avoid using diffusion features to construct any object agent queries?": false
+},
+"NeurIPS_51": {
+"title": "WebDancer: Towards Autonomous Information Seeking Agency",
+"In WebDancer: Towards Autonomous Information Seeking Agency, does the training paradigm comprise browsing data construction, trajectory sampling, supervised fine-tuning for cold start, and reinforcement learning for generalization, instantiated in a ReAct-style web agent and evaluated on GAIA and WebWalkerQA?": true,
+"In WebDancer: Towards Autonomous Information Seeking Agency, does the system follow an eight-stage Toolformer pipeline with human preference rewards and report results only on HotpotQA and WebQuestions?": false
+},
+"NeurIPS_52": {
+"title": "Structural Information-based Hierarchical Diffusion for Offline Reinforcement Learning",
+"In Structural Information-based Hierarchical Diffusion for Offline Reinforcement Learning, does SIHD adaptively construct a multi-scale diffusion hierarchy using structural information gain of state communities and add a structural entropy regularizer to encourage exploration while limiting extrapolation error?": true,
+"In Structural Information-based Hierarchical Diffusion for Offline Reinforcement Learning, does SIHD fix a two-layer temporal scale, condition only on localized reward predictors, and omit any regularizer for underrepresented states?": false
+},
+"NeurIPS_53": {
+"title": "Mind the GAP! The challenges of scale in pixel-based deep reinforcement learning",
+"In Mind the GAP! The challenges of scale in pixel-based deep reinforcement learning, is the encoder-to-dense connection identified as a bottleneck and addressed with global average pooling to improve scaling in pixel-based RL?": true,
+"In Mind the GAP! The challenges of scale in pixel-based deep reinforcement learning, are scaling failures attributed primarily to replay buffer size and solved by deeper convolutional encoders without architectural changes at the encoder output?": false
+},
+"NeurIPS_54": {
+"title": "Edit Flows: Variable Length Discrete Flow Matching with Sequence-Level Edit Operations",
+"In Edit Flows: Variable Length Discrete Flow Matching with Sequence-Level Edit Operations, does the model define a discrete flow over sequences via insertions, deletions, and substitutions modeled as a continuous-time Markov chain and train efficiently using an expanded state space with auxiliary variables?": true,
+"In Edit Flows: Variable Length Discrete Flow Matching with Sequence-Level Edit Operations, does the method require fixed-length outputs with only substitution operations and rely on a deterministic transducer rather than a continuous-time Markov chain?": false
+},
+"NeurIPS_55": {
+"title": "NeurIPS should lead scientific consensus on AI policy",
+"In NeurIPS should lead scientific consensus on AI policy, does the position argue there is a gap in consensus formation and recommend piloting NeurIPS-led processes inspired by IPCC practices to synthesize scientific agreement for policy?": true,
+"In NeurIPS should lead scientific consensus on AI policy, does the position argue NeurIPS should avoid policy work entirely and delegate consensus formation on AI to external bodies like the OECD?": false
+},
+"NeurIPS_56": {
+"title": "SPFL: Sequential updates with Parallel aggregation for Enhanced Federated Learning under Category and Domain Shifts",
+"In SPFL: Sequential updates with Parallel aggregation for Enhanced Federated Learning under Category and Domain Shifts, does SPFL combine sequential updates with parallel aggregation, provide convergence analysis for strong convex, convex, and non-convex cases, and use a Global-Local Alignment Module to mitigate catastrophic forgetting?": true,
+"In SPFL: Sequential updates with Parallel aggregation for Enhanced Federated Learning under Category and Domain Shifts, does SPFL rely solely on parallel aggregation without sequence traversal, present no convergence results, and exclude any alignment between global and local predictions?": false
+},
+"NeurIPS_57": {
+"title": "AffordBot: 3D Fine-grained Embodied Reasoning via Multimodal Large Language Models",
+"In AffordBot: 3D Fine-grained Embodied Reasoning via Multimodal Large Language Models, does the agent predict for each referenced affordance element a triplet of spatial location, motion type, and motion axis using surround-view renderings, an active perception stage, and chain-of-thought reasoning?": true,
+"In AffordBot: 3D Fine-grained Embodied Reasoning via Multimodal Large Language Models, does the system operate only on raw videos with text prompts, avoid viewpoint selection, and output free-form captions instead of structured triplets?": false
+},
+"NeurIPS_58": {
+"title": "R1-Share: Incentivizing Reasoning Capabilities of Multimodal Large Language Models via Share-GRPO",
+"In R1-Share: Incentivizing Reasoning Capabilities of Multimodal Large Language Models via Share-GRPO, does Share-GRPO expand the question space, share discovered reasoning trajectories across variants, and share reward information to compute hierarchical advantages that stabilize policy training?": true,
+"In R1-Share: Incentivizing Reasoning Capabilities of Multimodal Large Language Models via Share-GRPO, does Share-GRPO avoid expanding the question space, use direct preference optimization without trajectory sharing, and compute advantages only within single prompts?": false
+},
+"NeurIPS_59": {
+"title": "IR3D-Bench: Evaluating Vision-Language Model Scene Understanding as Agentic Inverse Rendering",
+"In IR3D-Bench: Evaluating Vision-Language Model Scene Understanding as Agentic Inverse Rendering, do vision-language agents use programming and rendering tools to recreate 3D scene structure from an image, with metrics covering geometry, spatial relations, appearance, and plausibility?": true,
+"In IR3D-Bench: Evaluating Vision-Language Model Scene Understanding as Agentic Inverse Rendering, is the benchmark a standard captioning dataset that measures only recognition accuracy without tool use or reconstruction metrics?": false
+},
+"NeurIPS_60": {
+"title": "Remarkable Robustness of LLMs: Stages of Inference?",
+"In Remarkable Robustness of LLMs: Stages of Inference?, do models retain 72–95% of top-1 accuracy when adjacent layers are removed or swapped, with early and final layers most sensitive, and is a four-stage inference hypothesis proposed: detokenization, feature engineering, prediction ensembling, and residual sharpening?": true,
+"In Remarkable Robustness of LLMs: Stages of Inference?, do single-layer deletions collapse accuracy to near zero across all depths and motivate a two-stage inference hypothesis without depth-dependent sensitivity?": false
+},
+"NeurIPS_61": {
+"title": "Bohdi: Heterogeneous LLM Fusion with Automatic Data Exploration",
+"In Bohdi: Heterogeneous LLM Fusion with Automatic Data Exploration, is domain expansion and data sampling proportion allocation on a knowledge tree formalized as a Hierarchical Multi-Armed Bandit and adapted online by DynaBranches using Sliding Window Binomial Likelihood Ratio Testing to track capability shifts?": true,
+"In Bohdi: Heterogeneous LLM Fusion with Automatic Data Exploration, does the framework rely on real in-domain datasets with a fixed sampling schedule and omit hierarchical domain exploration and SWBLRT-based adaptation?": false
+},
+"NeurIPS_62": {
+"title": "State-Covering Trajectory Stitching for Diffusion Planners",
+"In State-Covering Trajectory Stitching for Diffusion Planners, does SCoTS learn a temporal distance-preserving latent representation and stitch short segments via directional exploration and novelty to generate diverse long trajectories that improve diffusion planners and offline goal-conditioned RL?": true,
+"In State-Covering Trajectory Stitching for Diffusion Planners, does SCoTS depend on reward labels and fixed-length rollouts without novelty-driven stitching, yielding no gains on long-horizon offline benchmarks?": false
+},
+"NeurIPS_63": {
+"title": "Transformers Provably Learn Chain-of-Thought Reasoning with Length Generalization",
+"In Transformers Provably Learn Chain-of-Thought Reasoning with Length Generalization, do transformers trained on synthetic data learn solutions that generalize to polynomial-length chains for cyclic-group composition, and with a recursive self-training curriculum handle symmetric-group composition while proving constant-depth transformers can learn problems in NC^1 beyond TC^0?": true,
+"In Transformers Provably Learn Chain-of-Thought Reasoning with Length Generalization, are the guarantees limited to problems in TC^0 only, with no results for cyclic groups or symmetric groups and no role for recursive self-training?": false
+},
+"NeurIPS_64": {
+"title": "Open-Insect: Benchmarking Open-Set Recognition of Novel Species in Biodiversity Monitoring",
+"In Open-Insect: Benchmarking Open-Set Recognition of Novel Species in Biodiversity Monitoring, does the benchmark evaluate 38 open-set recognition algorithms across post-hoc, training-time regularization, and auxiliary-data categories and find simple post-hoc approaches are strong baselines?": true,
+"In Open-Insect: Benchmarking Open-Set Recognition of Novel Species in Biodiversity Monitoring, is the task closed-set species classification with about 10 methods and do training-time regularization approaches uniformly dominate post-hoc methods?": false
+},
+"NeurIPS_65": {
+"title": "GuardReasoner-VL: Safeguarding VLMs via Reinforced Reasoning",
+"In GuardReasoner-VL: Safeguarding VLMs via Reinforced Reasoning, does the guard model use a 123K-sample corpus with 631K reasoning steps for SFT then online RL, employ safety-aware data concatenation with dynamic clipping and a length-aware safety reward, and surpass the runner-up by 19.27% F1 on average with released 3B and 7B models?": true,
+"In GuardReasoner-VL: Safeguarding VLMs via Reinforced Reasoning, does the guard rely on static rule lists without RL, train on a tiny corpus without reasoning traces, and withhold models while reporting only marginal improvements over baselines?": false
+},
+"NeurIPS_66": {
+"title": "AutoJudge: Judge Decoding Without Manual Annotation",
+"In AutoJudge: Judge Decoding Without Manual Annotation, does task-specific lossy speculative decoding use a semi-greedy search to test mismatches and a lightweight classifier on LLM embeddings to accept safe tokens, yielding up to about 2× speedup over speculative decoding on GSM8k with ≤1% accuracy drop and ≥25 accepted tokens per cycle on LiveCodeBench with ≤1% Pass@1 drop?": true,
+"In AutoJudge: Judge Decoding Without Manual Annotation, does the method require manual annotation to label important tokens and achieve speedups only relative to greedy decoding while degrading GSM8k accuracy by over 5%?": false
+},
+"NeurIPS_67": {
+"title": "What Makes a Reward Model a Good Teacher? An Optimization Perspective",
+"In What Makes a Reward Model a Good Teacher? An Optimization Perspective, do the results show that low reward variance induces a flat RLHF objective landscape so accuracy alone is insufficient, with reward models interacting differently with different language models and experiments up to 8B parameters corroborating these effects?": true,
+"In What Makes a Reward Model a Good Teacher? An Optimization Perspective, is higher reward-model accuracy always sufficient for faster RLHF optimization regardless of variance or the specific language model used?": false
+},
+"NeurIPS_68": {
+"title": "AgentNet: Open Foundations for Computer-Use Agents",
+"In AgentNet: Open Foundations for Computer-Use Agents, does the framework include an annotation tool, a 27K-sample dataset across OSs and apps, a pipeline that discretizes continuous actions and synthesizes reflective chain-of-thought, a training recipe, and AgentNetBench, with AgentNet-7B scoring 20.1% on OSWorld and 21.1% on WindowsAgentArena?": true,
+"In AgentNet: Open Foundations for Computer-Use Agents, is the system closed-source, lacks an annotation framework, omits chain-of-thought synthesis, and reports over 90% success on OSWorld with a proprietary 70B model only?": false
+},
+"NeurIPS_69": {
+"title": "ToF-IP: Time-of-Flight Enhanced Sparse Inertial Poser for Real-time Human Motion Capture",
+"In ToF-IP: Time-of-Flight Enhanced Sparse Inertial Poser for Real-time Human Motion Capture, does ToF-IP combine ToF sensors with sparse IMUs for direct distance measurements, add Node-Centric Data Integration with a Transformer and Dynamic Spatial Positional Encoding, and provide a 208-minute IMU-ToF dataset from 10 participants while outperforming PNP on complex motions like Tai Chi?": true,
+"In ToF-IP: Time-of-Flight Enhanced Sparse Inertial Poser for Real-time Human Motion Capture, does the system use only IMUs without ToF sensors, rely on static positional encodings, avoid releasing any new dataset, and underperform PNP on slow motions?": false
+},
+"NeurIPS_70": {
+"title": "CAGE: Continuity-Aware edGE Network Unlocks Robust Floorplan Reconstruction",
+"In CAGE: Continuity-Aware edGE Network Unlocks Robust Floorplan Reconstruction, does the native edge-centric representation model each wall as a directed geometrically continuous edge and use a dual-query transformer decoder with perturbed and latent queries in a denoising framework, achieving F1 scores of 99.1% for rooms, 91.7% for corners, and 89.3% for angles on Structured3D and SceneCAD?": true,
+"In CAGE: Continuity-Aware edGE Network Unlocks Robust Floorplan Reconstruction, does the method revert to corner-based polygon representations without transformers, fail to enforce watertight boundaries, and report substantially lower F1 scores without cross-dataset generalization?": false
+},
+"NeurIPS_71": {
+"title": "PRIMT: Preference-based Reinforcement Learning with Multimodal Feedback and Trajectory Synthesis from Foundation Models",
+"In PRIMT: Preference-based Reinforcement Learning with Multimodal Feedback and Trajectory Synthesis from Foundation Models, does PRIMT fuse vision-language models and large language models via a hierarchical neuro-symbolic strategy and add foresight trajectory generation plus hindsight trajectory augmentation with a causal auxiliary loss?": true,
+"In PRIMT: Preference-based Reinforcement Learning with Multimodal Feedback and Trajectory Synthesis from Foundation Models, does PRIMT rely on single-modality feedback only and omit both foresight bootstrapping and hindsight counterfactual augmentation during training?": false
+},
+"NeurIPS_72": {
+"title": "From Kolmogorov to Cauchy: Shallow XNet Surpasses KANs",
+"In From Kolmogorov to Cauchy: Shallow XNet Surpasses KANs, does a single-layer XNet achieve near-exponential approximation rates and report around 10,000× lower residuals in physics-informed PDEs?": true,
+"In From Kolmogorov to Cauchy: Shallow XNet Surpasses KANs, do the results show that depth is essential and that shallow XNet underperforms Kolmogorov–Arnold Networks on approximation and control tasks?": false
+},
+"NeurIPS_73": {
+"title": "OmniGaze: Reward-inspired Generalizable Gaze Estimation In The Wild",
+"In OmniGaze: Reward-inspired Generalizable Gaze Estimation In The Wild, does the reward model score pseudo labels using visual embeddings from an off-the-shelf encoder and semantic cues from a multimodal LLM to select and weight training signals?": true,
+"In OmniGaze: Reward-inspired Generalizable Gaze Estimation In The Wild, does the framework rely solely on fully supervised labeled datasets and avoid pseudo labeling and any multimodal LLM prompting?": false
+},
+"NeurIPS_74": {
+"title": "Degrees of Freedom for Linear Attention: Distilling Softmax Attention with Optimal Feature Efficiency",
+"In Degrees of Freedom for Linear Attention: Distilling Softmax Attention with Optimal Feature Efficiency, does the method choose layerwise feature dimensions via statistical degrees of freedom, provide an approximation-error bound, and train nonlinear features per layer without extra inference cost?": true,
+"In Degrees of Freedom for Linear Attention: Distilling Softmax Attention with Optimal Feature Efficiency, is a single fixed feature dimension used for all layers with no layerwise training and no theoretical guidance on approximation error?": false
+},
+"NeurIPS_75": {
+"title": "Subsampled Ensemble Can Improve Generalization Tail Exponentially",
+"In Subsampled Ensemble Can Improve Generalization Tail Exponentially, does selecting models trained on subsamples via majority voting yield exponentially decaying excess-risk tails even when base learners have only polynomial decay?": true,
+"In Subsampled Ensemble Can Improve Generalization Tail Exponentially, is the benefit limited to variance reduction from averaging predictions and does it not improve tail behavior beyond the base learner’s rate?": false
+},
+"NeurIPS_76": {
+"title": "Optimal Single-Policy Sample Complexity and Transient Coverage for Average-Reward Offline RL",
+"In Optimal Single-Policy Sample Complexity and Transient Coverage for Average-Reward Offline RL, do the guarantees depend on the target policy’s bias span and a policy hitting radius, and does the algorithm use pessimistic discounted value iteration with quantile clipping to build an empirical-span penalty?": true,
+"In Optimal Single-Policy Sample Complexity and Transient Coverage for Average-Reward Offline RL, do the results require uniform mixing times over all policies, prior parameter knowledge, and restrict attention to fully communicating MDPs?": false
+},
+"NeurIPS_77": {
+"title": "Born a Transformer -- Always a Transformer?",
+"In Born a Transformer -- Always a Transformer?, is an induction-versus-anti-induction asymmetry observed in pretrained models that disappears after targeted fine-tuning when length generalization is theoretically guaranteed by C-RASP?": true,
+"In Born a Transformer -- Always a Transformer?, does targeted fine-tuning fail to change the induction-versus-anti-induction asymmetry and do pretrained models retrieve left-context tokens better than right-context tokens by default?": false
+},
+"NeurIPS_78": {
+"title": "TP-MDDN: Task-Preferenced Multi-Demand-Driven Navigation with Autonomous Decision-Making",
+"In TP-MDDN: Task-Preferenced Multi-Demand-Driven Navigation with Autonomous Decision-Making, does AWMSystem comprise BreakLLM, LocateLLM, and StatusLLM, use MASMap to fuse 3D point clouds with 2D semantics, and combine zero-shot planning with fine control plus an Adaptive Error Corrector?": true,
+"In TP-MDDN: Task-Preferenced Multi-Demand-Driven Navigation with Autonomous Decision-Making, does the approach employ a single LLM module without MASMap and avoid combining 3D and 2D mapping or any dual-tempo control?": false
+},
+"NeurIPS_79": {
+"title": "MDReID: Modality-Decoupled Learning for Any-to-Any Multi-Modal Object Re-Identification",
+"In MDReID: Modality-Decoupled Learning for Any-to-Any Multi-Modal Object Re-Identification, does MDReID use a Modality Decoupling Module and Modality-aware Metric Learning and report mAP gains of 9.8%, 3.0%, and 11.5% in matched settings and 3.4%, 11.8%, and 10.9% in mismatched settings on RGBNT201, RGBNT100, and MSVR310?": true,
+"In MDReID: Modality-Decoupled Learning for Any-to-Any Multi-Modal Object Re-Identification, does the method assume strictly matched modalities, collapse features into a single shared representation, and forgo any modality-aware metric learning?": false
+},
+"NeurIPS_80": {
+"title": "Don’t Let It Fade: Preserving Edits in Diffusion Language Models via Token Timestep Allocation",
+"In Don’t Let It Fade: Preserving Edits in Diffusion Language Models via Token Timestep Allocation, does TTA-Diffusion allocate timesteps per token to counter update-forgetting and on sentiment control achieve over 20% higher accuracy with roughly half the perplexity using fewer than one-fifth the denoising steps?": true,
+"In Don’t Let It Fade: Preserving Edits in Diffusion Language Models via Token Timestep Allocation, does the approach apply uniform updates across tokens, increase the number of denoising steps, and report lower fluency and control accuracy than prior diffusion models?": false
+},
+"NeurIPS_81": {
+"title": "UniteFormer: Unifying Node and Edge Modalities in Transformers for Vehicle Routing Problem",
+"In UniteFormer: Unifying Node and Edge Modalities in Transformers for Vehicle Routing Problem, does UniteFormer support node-only, edge-only, and hybrid inputs via a mixed encoder combining graph convolution and attention and train with REINFORCE by randomly sampling input types across batches?": true,
+"In UniteFormer: Unifying Node and Edge Modalities in Transformers for Vehicle Routing Problem, does UniteFormer restrict inputs to nodes only and train with supervised cross-entropy instead of REINFORCE while ignoring edge features?": false
+},
+"NeurIPS_82": {
+"title": "Representational Difference Explanations",
+"In Representational Difference Explanations, does RDX compare two learned representations to reveal meaningful distinctions on ImageNet and iNaturalist that existing XAI methods miss?": true,
+"In Representational Difference Explanations, does RDX operate as a single-model saliency method without pairwise representation comparison or applications to ImageNet or iNaturalist?": false
+},
+"NeurIPS_83": {
+"title": "SplashNet: Split-and-Share Encoders for Accurate and Efficient Typing with Surface Electromyography",
+"In SplashNet: Split-and-Share Encoders for Accurate and Efficient Typing with Surface Electromyography, does the approach use Rolling Time Normalization, Aggressive Channel Masking, and a Split-and-Share encoder with bilateral weight sharing plus a five-fold spectral reduction from 33 to 6 bands?": true,
+"In SplashNet: Split-and-Share Encoders for Accurate and Efficient Typing with Surface Electromyography, does the approach increase spectral resolution to 64 bands and use a single shared encoder without hand-specific streams or channel masking?": false
+},
+"NeurIPS_84": {
+"title": "AlphaDecay: Module-wise Weight Decay for Heavy-Tailed Balancing in LLMs",
+"In AlphaDecay: Module-wise Weight Decay for Heavy-Tailed Balancing in LLMs, does AlphaDecay assign module-specific decay strengths guided by heavy-tailed ESD analysis so heavier-tailed modules receive weaker decay and lighter-tailed modules stronger decay?": true,
+"In AlphaDecay: Module-wise Weight Decay for Heavy-Tailed Balancing in LLMs, does AlphaDecay keep a uniform decay rate across all layers and ignore spectral differences between modules?": false
+},
+"NeurIPS_85": {
+"title": "Training-Free Constrained Generation With Stable Diffusion Models",
+"In Training-Free Constrained Generation With Stable Diffusion Models, does the method integrate stable diffusion with constrained optimization to strictly enforce domain-specific constraints, including morphometric material design and stress-strain inverse design?": true,
+"In Training-Free Constrained Generation With Stable Diffusion Models, does the method require full retraining of the diffusion model and fail to handle copyright-constrained content generation tasks?": false
+},
+"NeurIPS_86": {
+"title": "MoGe-2: Accurate Monocular Geometry with Metric Scale and Sharp Details",
+"In MoGe-2: Accurate Monocular Geometry with Metric Scale and Sharp Details, does MoGe-2 recover metric-scale 3D point maps from a single image and use data refinement with sharp synthetic labels to restore fine-grained detail while preserving affine-invariant accuracy?": true,
+"In MoGe-2: Accurate Monocular Geometry with Metric Scale and Sharp Details, does MoGe-2 output only affine-invariant point maps with unknown scale and avoid any use of synthetic labels for refinement?": false
+},
+"NeurIPS_87": {
+"title": "Topology-aware Graph Diffusion Model with Persistent Homology",
+"In Topology-aware Graph Diffusion Model with Persistent Homology, does TAGG introduce a Persistence Diagram Matching loss and a topology-aware attention module to preserve connected components and loops during graph generation?": true,
+"In Topology-aware Graph Diffusion Model with Persistent Homology, does TAGG focus solely on node attribute modeling without persistent homology or attention mechanisms for topological structure?": false
+},
+"NeurIPS_88": {
+"title": "Generative Model Inversion Through the Lens of the Manifold Hypothesis",
+"In Generative Model Inversion Through the Lens of the Manifold Hypothesis, do the authors show that generative MIAs implicitly project gradients onto the generator manifold’s tangent space and propose both a training objective and a training-free method to improve gradient–manifold alignment?": true,
+"In Generative Model Inversion Through the Lens of the Manifold Hypothesis, do the authors find that alignment with the generator manifold harms inversion and therefore add random gradient noise rather than alignment mechanisms?": false
+},
+"NeurIPS_89": {
+"title": "Attention (as Discrete-Time Markov) Chains",
+"In Attention (as Discrete-Time Markov) Chains, is the attention matrix interpreted as a discrete-time Markov chain with indirect attention via propagation, metastable token states, and a TokenRank steady state used to improve zero-shot segmentation and image generation?": true,
+"In Attention (as Discrete-Time Markov) Chains, is attention modeled as a continuous-time diffusion without metastability or a TokenRank concept and reported to yield no improvement on segmentation tasks?": false
+},
+"NeurIPS_90": {
+"title": "Monitoring Risks in Test-Time Adaptation",
+"In Monitoring Risks in Test-Time Adaptation, does the framework extend sequential testing with confidence sequences to monitor performance during test-time adaptation without labels and raise alerts when predefined criteria are violated?": true,
+"In Monitoring Risks in Test-Time Adaptation, does the framework assume labeled test data and static models with no adaptation, making confidence sequences unnecessary?": false
+},
+"NeurIPS_91": {
+"title": "Counterfactual Evolution of Multimodal Datasets via Visual Programming",
+"In Counterfactual Evolution of Multimodal Datasets via Visual Programming, does Scalable COunterfactual Program Evolution (SCOPE) implement Abduction, Action, and Prediction with interventions along reasoning path, visual context, and cross-instance composition, and introduce SCOPE-Train and SCOPE-Test with a MAP curriculum?": true,
+"In Counterfactual Evolution of Multimodal Datasets via Visual Programming, does SCOPE rely on fixed-rule random augmentations without program evolution, provide a single benchmark without expert validation, and omit any curriculum strategy?": false
+},
+"NeurIPS_92": {
+"title": "The Fragile Truth of Saliency: Improving LLM Input Attribution via Attention Bias Optimization",
+"In The Fragile Truth of Saliency: Improving LLM Input Attribution via Attention Bias Optimization, does Attention Bias Optimization stress-test saliency with needle-in-a-haystack setups, improve saliency accuracy by about 20–40% up to 10K-token prompts, and enable zero-shot detoxification, sentiment steering, and reasoning-error correction?": true,
+"In The Fragile Truth of Saliency: Improving LLM Input Attribution via Attention Bias Optimization, does Attention Bias Optimization depend on manual token-importance labels, yield <5% gains, and degrade on prompts longer than 1K tokens?": false
+},
+"NeurIPS_93": {
+"title": "HQA-VLAttack: Towards High Quality Adversarial Attack on Vision-Language Pre-Trained Models",
+"In HQA-VLAttack: Towards High Quality Adversarial Attack on Vision-Language Pre-Trained Models, does text perturbation use counter-fitting word vectors while image perturbation initializes by layer-importance guidance and then uses contrastive learning to decrease positive and increase negative image–text similarity?": true,
+"In HQA-VLAttack: Towards High Quality Adversarial Attack on Vision-Language Pre-Trained Models, is the attack white-box with gradient access, edits prompts via random synonym swaps, and optimizes images only to reduce positive similarity while ignoring negatives?": false
+},
+"NeurIPS_94": {
+"title": "Predicting Functional Brain Connectivity with a Context-Aware Spatiomolecular Transformer",
+"In Predicting Functional Brain Connectivity with a Context-Aware Spatiomolecular Transformer, does the Spatiomolecular Transformer tokenize genes by transcription start site order, inject 3D regional location via a context CLS token, and use spatiomolecular null maps to exceed spatial autocorrelation baselines on UKBiobank and MPI-LEMON?": true,
+"In Predicting Functional Brain Connectivity with a Context-Aware Spatiomolecular Transformer, does the model discard spatial cues, rely on fMRI time-series instead of gene expression, and omit any null-map control for spatial autocorrelation?": false
+},
+"NeurIPS_95": {
+"title": "Encouraging metric-aware diversity in contrastive representation space",
+"In Encouraging metric-aware diversity in contrastive representation space, does Wasserstein Contrastive Diversity learn trajectory representations with Contrastive Predictive Coding and compute a kernel-based Wasserstein distance extended from two to multiple agents to promote diverse exploration?": true,
+"In Encouraging metric-aware diversity in contrastive representation space, does Wasserstein Contrastive Diversity rely solely on KL divergence in observation space without CPC and restrict the Wasserstein distance to pairwise agents only?": false
+},
+"NeurIPS_96": {
+"title": "SIU3R: Simultaneous Scene Understanding and 3D Reconstruction Beyond Feature Alignment",
+"In SIU3R: Simultaneous Scene Understanding and 3D Reconstruction Beyond Feature Alignment, does the alignment-free framework use a pixel-aligned 3D representation with unified learnable queries from unposed images and include lightweight modules that couple understanding and reconstruction?": true,
+"In SIU3R: Simultaneous Scene Understanding and 3D Reconstruction Beyond Feature Alignment, does the approach require 2D-to-3D feature alignment with camera poses and separate task-specific backbones that do not interact?": false
+},
+"NeurIPS_97": {
+"title": "Calibrating Translation Decoding with Quality Estimation on LLMs",
+"In Calibrating Translation Decoding with Quality Estimation on LLMs, does the method optimize the Pearson correlation between hypothesis likelihood and translation quality, improve LLM translation with ~2K training instances per direction, and yield calibrated likelihoods that rival or surpass CometKiwi while enhancing MAP decoding?": true,
+"In Calibrating Translation Decoding with Quality Estimation on LLMs, does the method require millions of labeled preferences, replace MAP decoding with direct preference optimization, and fail to generalize to translation-specialized LLMs like Tower?": false
+},
+"NeurIPS_98": {
+"title": "indiSplit: Bringing Severity Cognizance to Image Decomposition in Fluorescence Microscopy",
+"In indiSplit: Bringing Severity Cognizance to Image Decomposition in Fluorescence Microscopy, does indiSplit build on InDI with a regressor that predicts mixing asymmetry and a degradation-specific normalization module to handle image splitting and bleedthrough removal across five public datasets?": true,
+"In indiSplit: Bringing Severity Cognizance to Image Decomposition in Fluorescence Microscopy, does indiSplit assume a fixed known mixing ratio, omit severity prediction and normalization, and address only a single dataset-specific task?": false
+},
+"NeurIPS_99": {
+"title": "Briding the gap to real-world language-grounded visual concept learning",
+"In Briding the gap to real-world language-grounded visual concept learning, does the framework discover image-related concept axes via universal prompting of a pretrained vision–language model, bind features with a universal concept encoder without per-concept parameters, and enforce compositional consistency on CelebA-HQ and AFHQ?": true,
+"In Briding the gap to real-world language-grounded visual concept learning, does the framework restrict itself to synthetic datasets with predefined axes like color and shape and require separate adapters per concept?": false
+},
+"NeurIPS_100": {
+"title": "Theoretically Grounded Framework for LLM Watermarking: A Distribution-Adaptive Approach",
+"In Theoretically Grounded Framework for LLM Watermarking: A Distribution-Adaptive Approach, does the unified design yield closed-form optimal watermarking and detection under worst-case FPR and distortion constraints, motivate distribution-adaptive schemes, and lead to the DAWA algorithm evaluated on Llama2-13B and Mistral-8x7B at ultra-low FPRs?": true,
+"In Theoretically Grounded Framework for LLM Watermarking: A Distribution-Adaptive Approach, are scheme and detector optimized separately without guarantees, the watermark non-adaptive to the generator, and no experiments reported on modern LLMs?": false
+},
+"NeurIPS_101": {
+"title": "SimpleStrat: Addressing Language Model Coverage with Stratification",
+"In SimpleStrat: Addressing Language Model Coverage with Stratification, does SimpleStrat partition the output space into strata using the language model itself and evaluate resampling diversity on CoverageQA via KL divergence to a uniform distribution over valid answers with recall used for proprietary models?": true,
+"In SimpleStrat: Addressing Language Model Coverage with Stratification, does SimpleStrat rely solely on temperature scaling and beam search while measuring diversity only with BLEU scores on single-answer datasets?": false
+},
+"NeurIPS_102": {
+"title": "Proximalized Preference Optimization for Diverse Feedback Types: A Decomposed Perspective on DPO",
+"In Proximalized Preference Optimization for Diverse Feedback Types: A Decomposed Perspective on DPO, does PRO reinstate a complete regularizer identified via a decomposed DPO loss to address likelihood underdetermination and unify alignment across pairwise, binary, and scalar feedback?": true,
+"In Proximalized Preference Optimization for Diverse Feedback Types: A Decomposed Perspective on DPO, does PRO require an external reward model and support only pairwise preferences without addressing likelihood underdetermination?": false
+},
+"NeurIPS_103": {
+"title": "Conformal Prediction with Query Oracle: A Missing Mass Perspective for Uncertainty Quantification in Generative Models",
+"In Conformal Prediction with Query Oracle: A Missing Mass Perspective for Uncertainty Quantification in Generative Models, does CPQ construct prediction sets for black-box generative models using an optimal query policy and a mapping tied to the classical missing mass problem?": true,
+"In Conformal Prediction with Query Oracle: A Missing Mass Perspective for Uncertainty Quantification in Generative Models, does CPQ require access to model logits or softmax scores and assume fixed-geometry output spaces like classification probabilities?": false
+},
+"NeurIPS_104": {
+"title": "Beyond Verifiable Rewards: Scaling Reinforcement Learning in Language Models to Unverifiable Data",
+"In Beyond Verifiable Rewards: Scaling Reinforcement Learning in Language Models to Unverifiable Data, does JEPO treat chain-of-thought as a latent variable via a Jensen-style ELBO to train on unverifiable long-form data while matching verifiable baselines on math tasks?": true,
+"In Beyond Verifiable Rewards: Scaling Reinforcement Learning in Language Models to Unverifiable Data, does JEPO assume short-form verifiable rewards only and avoid latent-variable modeling of chain-of-thought?": false
+},
+"NeurIPS_105": {
+"title": "IBGS: Image-Based Gaussian Splatting",
+"In IBGS: Image-Based Gaussian Splatting, does the method combine a base 3D Gaussian Splatting color with a learned residual inferred from neighboring training images to capture high-frequency details and view-dependent effects without increasing storage?": true,
+"In IBGS: Image-Based Gaussian Splatting, does the method attach per-Gaussian texture maps that raise memory footprint and avoid using source images for residual color modeling?": false
+},
+"NeurIPS_106": {
+"title": "AI Progress Should Be Measured by Capability-Per-Resource, Not Scale Alone: A Framework for Gradient-Guided Resource Allocation in LLMs",
+"In AI Progress Should Be Measured by Capability-Per-Resource, Not Scale Alone: A Framework for Gradient-Guided Resource Allocation in LLMs, does the position argue for updating high-influence parameters identified by gradient norms and propose gradient blueprints linking marginal-return pretraining to influence-guided adaptation?": true,
+"In AI Progress Should Be Measured by Capability-Per-Resource, Not Scale Alone: A Framework for Gradient-Guided Resource Allocation in LLMs, does the position endorse full-parameter tuning as universally optimal and reject parameter or data selection based on influence?": false
+},
+"NeurIPS_107": {
+"title": "InstructSAM: A Training-free Framework for Instruction-Oriented Remote Sensing Object Recognition",
+"In InstructSAM: A Training-free Framework for Instruction-Oriented Remote Sensing Object Recognition, does InstructSAM pair large vision–language instruction parsing and counting with SAM2 mask proposals and solve mask–label assignment via binary integer programming using semantic similarity and counting constraints?": true,
+"In InstructSAM: A Training-free Framework for Instruction-Oriented Remote Sensing Object Recognition, does InstructSAM fine-tune task-specific detectors and segmenters with confidence-threshold heuristics instead of optimization-based mask–label assignment?": false
+},
+"NeurIPS_108": {
+"title": "Pay Attention to Small Weights",
+"In Pay Attention to Small Weights, does NanoAdam update only small-magnitude weights during fine-tuning using a gradient-free selection rule, preserve large-magnitude weights, and enable larger learning rates with improved generalization?": true,
+"In Pay Attention to Small Weights, does NanoAdam prioritize updating large-magnitude weights selected by gradient magnitude and require full gradient computation to choose the parameter subset?": false
+},
+"NeurIPS_109": {
+"title": "Multi-Expert Distributionally Robust Optimization for Out-of-Distribution Generalization",
+"In Multi-Expert Distributionally Robust Optimization for Out-of-Distribution Generalization, does MEDRO use a shared feature extractor with m environment-specific expert heads and a min–max objective over all m² expert–environment pairs to model cross-environment risks?": true,
+"In Multi-Expert Distributionally Robust Optimization for Out-of-Distribution Generalization, does MEDRO retain a single global classifier like GroupDRO and require environment labels at test time to select the predictor?": false
+},
+"NeurIPS_110": {
+"title": "Generalized Contrastive Learning for Universal Multimodal Retrieval",
+"In Generalized Contrastive Learning for Universal Multimodal Retrieval, does GCL enforce contrastive learning across all modalities within a mini-batch using existing image–caption datasets to learn a unified representation that improves VISTA, CLIP, and TinyCLIP on M-BEIR, MMEB, and CoVR?": true,
+"In Generalized Contrastive Learning for Universal Multimodal Retrieval, does GCL require curated composed triplets for every modality combination and fail to generalize to unseen combinations in multimodal retrieval?": false
+},
+"NeurIPS_111": {
+"title": "Reconstructing Heterogeneous Biomolecules via Hierarchical Gaussian Mixtures and Part Discovery",
+"In Reconstructing Heterogeneous Biomolecules via Hierarchical Gaussian Mixtures and Part Discovery, does CryoSPIRE use a hierarchical Gaussian mixture with an initial part-based segmentation to handle conformational and compositional variability and achieve state-of-the-art on CryoBench?": true,
+"In Reconstructing Heterogeneous Biomolecules via Hierarchical Gaussian Mixtures and Part Discovery, does CryoSPIRE assume a single rigid template without part discovery and report results only on synthetic datasets rather than CryoBench?": false
+},
+"NeurIPS_112": {
+"title": "SignFlow Bipartite Subgraph Network For Large-Scale Graph Link Sign Prediction",
+"In SignFlow Bipartite Subgraph Network For Large-Scale Graph Link Sign Prediction, does SBSN sample subgraphs around target links with directed message passing and then distill subgraph features into node features to enable fast inference with sublinear training memory growth?": true,
+"In SignFlow Bipartite Subgraph Network For Large-Scale Graph Link Sign Prediction, does SBSN train on full graphs end-to-end without subgraph sampling and require subgraph extraction again at inference because no feature distillation is used?": false
+},
+"NeurIPS_113": {
+"title": "Large Language Bayes",
+"In Large Language Bayes, does the method generate many formal models with a large language model, run approximate inference for each, and aggregate with a weighted average justified as a mix of self-normalized importance sampling, MCMC, and variational inference?": true,
+"In Large Language Bayes, does the method require a single hand-written model with exact Bayesian inference and avoid any use of large language models or model averaging?": false
+},
+"NeurIPS_114": {
+"title": "StruDiCO: Structured Denoising Diffusion with Gradient-free Inference-stage Boosting for Memory and Time Efficient Combinatorial Optimization",
+"In StruDiCO: Structured Denoising Diffusion with Gradient-free Inference-stage Boosting for Memory and Time Efficient Combinatorial Optimization, does the variable-absorption noising model deactivate variables to an empty solution and use constrained consistency sampling to suppress low-confidence selections, yielding up to 3.5× faster inference and 70% lower GPU memory on TSP and MIS?": true,
+"In StruDiCO: Structured Denoising Diffusion with Gradient-free Inference-stage Boosting for Memory and Time Efficient Combinatorial Optimization, does the solver reveal no intermediate states, finalize only at the last step, and rely on gradient-based refinement rather than a lightweight gradient-free objective-aware scheme?": false
+},
+"NeurIPS_115": {
+"title": "PipeFusion: Patch-level Pipeline Parallelism for Diffusion Transformers Inference",
+"In PipeFusion: Patch-level Pipeline Parallelism for Diffusion Transformers Inference, does the system partition images into patches and layers across GPUs and reuse one-step stale feature maps to cut communication, achieving state-of-the-art inference on PixArt, Stable Diffusion 3, and Flux.1 with 8×L40 GPUs?": true,
+"In PipeFusion: Patch-level Pipeline Parallelism for Diffusion Transformers Inference, does the system rely on full-image micro-batching without patching, forbid feature reuse across diffusion steps, and target only tensor-parallel transformers rather than diffusion transformers?": false
+},
+"NeurIPS_116": {
+"title": "Inference-Time Hyper-Scaling with KV Cache Compression",
+"In Inference-Time Hyper-Scaling with KV Cache Compression, does Dynamic Memory Sparsification delay token eviction to sparsify KV caches, enabling more tokens at comparable runtime and improving reasoning accuracy across families including DeepSeek R1–distilled models?": true,
+"In Inference-Time Hyper-Scaling with KV Cache Compression, does the study find KV cache compression ineffective at scale and conclude that generating more tokens without compression always worsens the accuracy–efficiency trade-off?": false
+},
+"NeurIPS_117": {
+"title": "MoEMeta: Mixture-of-Experts Meta Learning for Few-Shot Relational Learning",
+"In MoEMeta: Mixture-of-Experts Meta Learning for Few-Shot Relational Learning, does MoEMeta pair a mixture-of-experts for shared relational prototypes with a task-tailored adaptation mechanism to capture local context and outperform baselines on three few-shot KG benchmarks?": true,
+"In MoEMeta: Mixture-of-Experts Meta Learning for Few-Shot Relational Learning, does MoEMeta learn a single global prototype per relation without per-task adaptation and report worse results than prior meta-learning methods?": false
+},
+"NeurIPS_118": {
+"title": "Adaptive Distraction: Probing LLM Contextual Robustness with Automated Tree Search",
+"In Adaptive Distraction: Probing LLM Contextual Robustness with Automated Tree Search, does a behavior-guided tree search generate semantically coherent yet irrelevant context without changing the question or answer, causing over 45% average performance drops and showing DPO-style post-training helps more than prompt tweaks?": true,
+"In Adaptive Distraction: Probing LLM Contextual Robustness with Automated Tree Search, do fixed templates that alter question semantics restore performance via prompt engineering while post-training offers little benefit?": false
+},
+"NeurIPS_119": {
+"title": "GUI Exploration Lab: Enhancing Screen Navigation in Agents via Multi-Turn Reinforcement Learning",
+"In GUI Exploration Lab: Enhancing Screen Navigation in Agents via Multi-Turn Reinforcement Learning, does the simulator expose configurable screens, icons, and navigation graphs with full environment access, and do SFT, single-turn RL, and multi-turn RL progressively improve navigation performance?": true,
+"In GUI Exploration Lab: Enhancing Screen Navigation in Agents via Multi-Turn Reinforcement Learning, is evaluation limited to proprietary apps without a simulator, with results indicating RL underperforms SFT and multi-turn training harms exploration?": false
+},
+"NeurIPS_120": {
+"title": "Value Diffusion Reinforcement Learning",
+"In Value Diffusion Reinforcement Learning, does the approach model value distributions with a diffusion generator trained via a variational loss that is a tight lower bound under KL divergence and add double value diffusion with sample selection for stability on MuJoCo?": true,
+"In Value Diffusion Reinforcement Learning, does the approach restrict value models to unimodal Gaussians or quantiles, avoid diffusion-based value estimation, and show no gains on MuJoCo benchmarks?": false
+}
+}

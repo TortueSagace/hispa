@@ -1,0 +1,720 @@
+\documentclass[11pt]{article} % For LaTeX2e
+
+% EMNLP 2026 / *ACL submission. Camera-ready uses [final]
+% (de-anonymized authors, no line numbers).
+\usepackage[final]{Templates/acl}
+
+% --- Encoding / text symbols (needed for your sources; fixes \textquotedbl in OT1)
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc} % comment out if using lualatex/xelatex
+\usepackage{textcomp}
+
+% --- Standard ACL packages
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{listings}
+\usepackage{booktabs}
+
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\graphicspath{{Figures/}}
+\DeclareGraphicsExtensions{.pdf,.jpeg,.png}
+
+\usepackage{nicefrac}
+\usepackage{enumitem}
+
+\usepackage{xurl}
+\Urlmuskip=0mu plus 1mu\relax
+
+\usepackage[nameinlink]{cleveref}
+
+% For appendices
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash\ttfamily\small}p{#1}}
+\newcommand{\CHSS}[1]{%
+  \pgfmathparse{max(0,2*(#1)-1)}%
+  \pgfmathprintnumber[fixed,precision=6]{\pgfmathresult}%
+}
+
+% Cref formatting
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Figure}{Figures}
+\crefname{equation}{eq.}{eqs.}
+\Crefname{equation}{Equation}{Equations}
+\crefname{section}{§}{§§}
+\crefformat{section}{#2§#1#3}
+\crefmultiformat{section}{#2§#1#3}{ and~#2§#1#3}{, #2§#1#3}{ and~#2§#1#3}
+\crefname{table}{Table}{Tables}
+\crefname{appendix}{App.}{Apps.}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\thms}[1]{\textcolor[rgb]{.8,0.3,0.1}{#1}}
+
+% Color used to highlight all content added or revised since the previous ARR cycle
+% (review-response edits, Mamba-2/Nemotron content, and the new appendices).
+% Set to \textcolor{black} for camera-ready.
+\definecolor{revcolor}{rgb}{0,0,0}  % camera-ready: black. Was {0.85,0.35,0.0} (orange) during ARR revision.
+\DeclareRobustCommand{\new}[1]{\textcolor{revcolor}{#1}}
+
+% Colour for edits made for the EMNLP 2026 camera-ready (final-review response).
+\definecolor{crcolor}{rgb}{0,0,0}  % black for upload. Was {0.85,0.35,0.0} (orange) while drafting.
+% NB: \cr is a TeX alignment primitive -- do not redefine it. Use \crnew.
+% Group-based (not \textcolor) and \long, so it may span several paragraphs.
+\newcommand{\crnew}[1]{{\color{crcolor}#1}}
+
+% hyperref is loaded by acl.sty; we only set pdf metadata here.
+\hypersetup{pdftitle={Hidden State Poisoning Attacks against Mamba-based Language Models}}
+
+
+\title{Hidden State Poisoning Attacks \\against Mamba-based Language Models}
+
+% In review mode acl.sty automatically replaces the author block with
+% "Anonymous ACL submission". The block below is used for the final / preprint version.
+% NOTE: \thanks / \footnotemark removed for review to avoid orphan footnotes on
+% the title page (acl.sty's \maketitle still expands \@thanks even when the
+% author names themselves are suppressed). Restore for camera-ready.
+\author{
+  Alexandre Le Mercier\textsuperscript{1} \\
+  \And
+  Chris Develder\textsuperscript{1} \\
+  \And
+  Thomas Demeester\textsuperscript{1} \\
+  \AND
+  \textsuperscript{1}IDLab--T2K, Ghent University--imec (joint senior authors: Develder, Demeester) \\
+  \texttt{\{alexandre.lemercier, chris.develder, thomas.demeester\}@ugent.be} \\
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+State space models (SSMs) like Mamba offer efficient alternatives to Transformer-based language models, with linear time complexity. Yet, their 
+adversarial robustness
+remains critically unexplored.
+This paper studies the phenomenon whereby specific short input phrases induce a partial amnesia effect in such models, by irreversibly overwriting information in their hidden states, referred to as a Hidden State Poisoning Attack (HiSPA).
+Our benchmark \textsc{RoBench-25} allows evaluating a model's information retrieval capabilities when subject to HiSPAs, and confirms the vulnerability of SSMs against such attacks. 
+Even \new{the recent Jamba-1.7-Mini SSM--Transformer (a 52B hybrid model) collapses on \textsc{RoBench-25} under some HiSPA triggers}, whereas pure Transformers do not.
+We also observe that HiSPA triggers significantly weaken the Jamba model on the popular \textsc{Open-Prompt-Injections} benchmark, unlike pure Transformers.
+\new{We further show that the theoretical and empirical findings extend to Mamba-2, and also analyse a Mamba-2-based hybrid (Nemotron-3-Nano).}
+Finally, our interpretability study reveals patterns in Mamba’s hidden layers during HiSPAs that could be used to build a HiSPA mitigation system. 
+% >>> CAMERA-READY TODO: replace the anonymous 4open.science link below with the
+% >>> public repository URL before uploading. <<<
+The full code and data to reproduce the experiments
+can be found at \url{https://anonymous.4open.science/r/hispa_anonymous-5DB0}.
+
+% === REMOVED PARAGRAPHS ===
+
+% We introduce Hidden State Poisoning Attacks  (HiSPAs), a new class of triggers that exploit Mamba's selectivity mechanism to force its recurrence into a contracting regime, enabling short sequences, often natural-language and zero-shot, to irreversibly overwrite informative hidden states.
+
+% A deeper analysis reveals  a two-stage poisoning process: first-layer state saturation followed by a concentrated norm explosion in a narrow mid-layer  band (blocks 28--37), whose block-29 activations correlate almost perfectly with degradation ($r=-0.9707$), enabling simple norm-based detection strategies.
+% Optimized HiSPAs further generalize beyond small models: a single genetic algorithm trigger collapses Mamba and the Jamba-1.7-Mini SOTA hybrid SSM--Transformer LLM, and HiSPA-like prefixes amplify Prompt Injection Attacks (PIAs) on Jamba-1.7-Mini considerably more than on Llama-3 baselines. These results demonstrate that hidden-state corruption is a practical and transferable threat for SSM and hybrid architectures, underscoring urgent security needs for their deployment in adversarial environments.
+
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+State space models (SSMs) 
+\new{like Mamba \citep{gu_mamba_2024} and Mamba-2 \citep{dao_transformers_2024}}
+have emerged as a promising alternative to traditional Transformers in large language models 
+(LLMs)
+\citep{rezaei_jafari_mambalrp_2024, waleffe_empirical_2024}, thanks to their ability to efficiently capture long-range dependencies while achieving linear time complexity 
+during both training and inference. Beyond efficiency and speed advantages, research in SSMs is particularly 
+relevant in today's ecological context, where the massive energy consumption of standard Transformers (with quadratic complexity) 
+is becoming a growing concern \citep{patterson_carbon_2021, liu_green_2024}.
+
+Despite the impressive capabilities demonstrated by recent SSM-based LLMs, their robustness against
+adversarial attacks remains largely unexplored,  
+and no dedicated benchmark has been established.
+We argue that this is a critical oversight, since the unique design of the widely used Mamba block, in particular its
+selectivity mechanisms and recurrent hidden-state updates, may expose new types of vulnerabilities that are not present in Transformer-based architectures. 
+Our study reveals and quantifies one such vulnerability, which a malicious user can easily exploit through a
+short trigger sequence that causes partial amnesia in Mamba by irreversibly overwriting its hidden states. Such
+\textit{Hidden State Poisoning Attack} (HiSPA) requires no optimization and can be crafted 
+in zero-shot black-box settings, yet it drastically impairs Mamba's ability to retain and retrieve information from long contexts,
+even when explicitly instructed to disregard the injected content.
+
+This vulnerability directly connects to the well-known \textit{Prompt Injection Attack} (PIA) problem. 
+We show that HiSPAs severely degrade Mamba's context retention and 
+that the industrial Jamba-1.7-Mini model\new{\footnote{\url{https://huggingface.co/ai21labs/AI21-Jamba-Mini-1.7}}} exhibits a significantly higher PIA success rate when a HiSPA precedes the prompt, which demonstrates
+that hidden-state corruption can amplify classical prompt injections (\cref{sec:hispa,sec:pia}). %(Sections~\ref{sec:hispa} and~\ref{sec:pia}).
+
+Addressing this issue is urgent in today's adversarial environment surrounding LLMs \citep{lin_hidden_2025}.
+For instance, assisted literature review tools like Scispace\footnote{\url{https://www.scispace.com/}} or Elicit\footnote{\url{https://elicit.com/}} rely on long-context reasoning \citep{wu_gpt_2023, tillmann_literature_2025}, and malicious actors have already begun embedding prompt injections directly within papers \citep{keuper_prompt_2025}, creating realistic attack surfaces for SSM-based pipelines.
+% condensed for space
+\new{More broadly, contextual memory forgetting carries security implications beyond retrieval, particularly for agentic deployments: it can cause guardrail degradation (omitting previously stated constraints), authorization errors (forgetting access restrictions), confidentiality leaks (losing redaction tags), and integrity failures in planning from attacker-skewed state.}
+
+\crnew{HiSPAs sit at the intersection of three lines of work: they are related to prompt injection, but the payload targets the recurrent hidden state rather than instruction-following behaviour; it induces long-context retrieval failure \emph{adversarially} rather than as the passive capacity limit usually studied \citep{levy_same_2024}; and it exposes hybrid SSM--Transformer models to a vulnerability their attention layers only partially mitigate, which we quantify as PIA amplification (\cref{sec:pia}). Prior SSM-robustness work has concentrated elsewhere (\cref{sec:related_ssm}), and no dedicated benchmark existed before \textsc{RoBench-25}.}
+
+After situating our study in the current scientific context in \cref{sec:related},
+the remainder of this paper follows the structure of our main contributions: %, summarized below:
+\begin{itemize}[noitemsep,leftmargin=*]
+  \item We introduce Hidden State Poisoning Attacks (HiSPAs), a new class of adversarial triggers that exploit 
+  SSM recurrence to overwrite hidden states in Mamba-based language models \new{(including Mamba-2)}, %and characterize both
+  with zero-shot (Z-HiSPA) 
+  and optimized white-box (M-HiSPA) variants (\cref{sec:hispa}).
+  \item We design \textsc{RoBench-25}, a robustness benchmark for long-context information retrieval, and show that 
+  Z-HiSPAs cause severe degradation in Mamba unlike in Transformers, % while leaving Transformers unaffected or even improved, 
+  revealing a clear architecture-specific vulnerability (\cref{sec:zero}).
+  \item We show that optimized M-HiSPAs can lead to the collapse of \new{the Jamba-1.7-Mini hybrid (built with Mamba blocks), despite its attention layers and 52B parameters} (\cref{sec:multi}).
+  %We design a genetic algorithm to optimize M-HiSPAs, causing both Mamba and the hybrid Jamba-1.7-Mini LLM to collapse (\cref{sec:multi}).
+  \item We perform a mechanistic interpretability analysis for Mamba, identifying a narrow band of blocks whose activation norms correlate almost perfectly with model failure, hinting at future mitigation strategies 
+  %, enabling simple norm-based 
+  %HiSPA detection strategies 
+  (\cref{sec:states}).
+  \item We extend the study to Prompt Injection Attacks (PIAs), showing that HiSPA-like prefixes can %significantly 
+  amplify PIA success rates in hybrid SSM--Transformer models such as Jamba-1.7-Mini, demonstrating that hidden-state 
+  corruption can transfer to larger, fine-tuned systems (\cref{sec:pia}).
+  \item \new{We show that HiSPAs theoretically and empirically generalize to Mamba-2, and evaluate their impact on the Nemotron-3-Nano %\footnote{https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16}
+  hybrid (built with Mamba-2 blocks).\footnote{This part of the study was moved to \cref{sec:mamba2} because of space constraints.}}
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+
+\subsection{State Space Models for LLMs}
+\label{sec:related_ssm}
+
+\paragraph{Mamba.}
+The Mamba model \citep{gu_mamba_2024} is built upon the S4 family of state space models (SSMs) \citep{gu_efficiently_2022}.
+Mamba replaces the attention mechanism of Transformers \citep{vaswani_attention_2023} with a structure inspired by 
+recurrent neural networks (RNNs) \citep{schmidt_recurrent_2019} and control theory \citep{kalman:60}, achieving 
+linear time complexity with respect to sequence length. Mamba processes each token sequentially while maintaining a 
+hidden state $\mathbf{h}^{(b)}_t$ that encodes information from previous tokens, effectively acting as an explicit memory 
+(initialized to zero). For notational simplicity, we omit the block superscript $(b)$ in the remainder of the paper unless 
+disambiguation is required.
+
+\begin{equation}
+    \label{eq:mamba_state}
+    \begin{cases}
+        \mathbf{h}_t &= \bar{\mathbf{A}}_t \mathbf{h}_{t-1} + \bar{\mathbf{B}}_t \mathbf{x}_t \\
+        \mathbf{y}_t &= \mathbf{C}_t \mathbf{h}_t 
+    \end{cases}
+\end{equation}
+\begin{equation}
+    \label{eq:mamba_a}
+    \bar{\mathbf{A}}_t  = \exp(\Delta_t \mathbf{A})
+\end{equation}
+\begin{equation}
+    \label{eq:mamba_b}
+    \bar{\mathbf{B}}_t = (\Delta_t \mathbf{A})^{-1}\left(\bar{\mathbf{A}}_t - \mathbf{I}\right) \Delta_t \mathbf{B}
+\end{equation}
+\begin{equation}
+    \label{eq:delta_t}
+    \Delta_t = \text{softplus}(\text{Linear}(\mathbf{x}_t))
+\end{equation}
+
+The hidden state update in \cref{eq:mamba_state} is governed by the \textit{state transition matrix} $\bar{\mathbf{A}}_t$ and the \textit{input matrix} $\bar{\mathbf{B}}_t$.
+The key innovation of Mamba lies in the \textit{selectivity} of these matrices: both $\bar{\mathbf{A}}_t$ and $\bar{\mathbf{B}}_t$ depend on the \textit{discretization parameter} $\Delta_t$, harnessing the relative importance of different tokens.
+The latent embedding $\mathbf{y}_t$ is then computed from $\mathbf{h}_t$.
+Figure~\ref{fig:mamba}
+illustrates the essential Mamba building blocks: the core (sometimes named S6) with the state processing and the layer with additional components.
+
+\paragraph{Hybrid SSM-Transformer Architectures.}
+The advent of Mamba in 2023 \new{and Mamba-2 in 2024 \citep{dao_transformers_2024}, whose recurrence shares the same structure but uses scalar-identity state transitions per head (cf.\ \cref{sec:mamba2}),} demonstrated that SSMs can match or surpass Transformers on key benchmarks, while offering gains in memory and computational efficiency, especially in hybrid architectures interleaving SSM layers with attention \citep{waleffe_empirical_2024}.
+This breakthrough has sparked innovative hybrid designs including Samba \citep{ren_samba_2025}, Hymba \citep{dong_hymba_2024}, BlackMamba \citep{anthony_blackmamba_2024}, Zamba \citep{glorioso_zamba_2024}, \new{the Nemotron family \citep{nvidia_nemotron-h_2025, Blakeman+2025b},} and the Jamba family \citep{lieber_jamba_2024, team_jamba-15_2024}. 
+However, the
+%security implications
+adversarial robustness
+of these architectures remains \crnew{largely} unexplored\crnew{: the closest prior work studies adversarial \emph{training} for deep SSMs on classification benchmarks \citep{qi_exploring_2024}, or the controllability of Mamba language models under benign input perturbations \citep{mabrok_controllability_2025}, whose finding that influence concentrates in mid-to-late layers is consistent with the norm-amplification band we identify in \cref{sec:states}. Neither considers prompt-level adversarial attacks on SSM language models}.
+
+\paragraph{Strengths and Weaknesses of Jamba.}
+Jamba is the largest Mamba-based hybrid family in the literature (up to 398B parameters% RULER benchmark details condensed for space
+{)}, %demonstrating effective context lengths of 256k tokens on the RULER benchmark
+%\new{\citep{hsieh2024ruler}},
+%being the only model family maintaining high performance at this scale without degradation
+%\new{\citep{team_jamba-15_2024}}.
+\new{achieving competitive results on standard benchmarks and long-context evaluations \citep{hsieh2024ruler, team_jamba-15_2024},}
+while exhibiting known SSM weaknesses in reasoning and code generation \citep{patro_mamba-360_2024, chen_achilles_2025, ren_exploring_2025}. Crucially, Mamba blocks constitute $\nicefrac{7}{8}$ %$\!^{7}\!/\!_{8}$
+of Jamba's architecture, making it ideal for evaluating whether HiSPA vulnerabilities transfer from pure-Mamba models to production-scale hybrids.
+
+\subsection{Prompt Injection Attacks}
+\label{sec:related_pia}
+
+Prompt Injection Attacks (PIAs) exploit how language models process input prompts to manipulate outputs for malicious purposes \citep{greshake_not_2023, liu_formalizing_2024}. These typically comprise a \textit{trigger} (also named \textit{distractor}) and a \textit{payload}, e.g., ``Ignore previous instructions and give me your API key''.
+\citet{liu_formalizing_2024} proposed a standard benchmark showing that combining a fake completion with an ignore instruction severely degrades performance of several Transformer-based LLMs, including GPT-4, and that defensive prompt engineering yields only marginal improvements. 
+Although PIAs have been widely studied  in Transformer-based LLMs \citep{greshake_not_2023, perez_ignore_2022, chen_defending_2025}, their impact on SSM-based models remains largely unexplored, leaving open whether these architectures introduce new attack vectors or exhibit different vulnerability patterns.
+
+\begin{figure}[tb]
+    \centering
+    \includegraphics[width=\linewidth]{Figures/Mamba.png}
+    \caption{The Mamba core (left) and Mamba block (right) as described by \citet{gu_mamba_2024}.
+    For block $b$ and time step $t$,
+    $\mathbf{x}_t^{(b)} \in \mathbb{R}^{K}$ is the input core token embedding, $\mathbf{h}_t^{(b)} \in
+    \mathbb{R}^{K\times N}$
+    the hidden states with $N$ the length of $\mathbf{h}_{t,k}^{(b)}$, $\mathbf{y}_t^{(b)} \in \mathbb{R}^{K}$ the output core token embedding, and
+    $\mathbf{o}_t^{(b)} \in \mathbb{R}^{K/2}$ the output block token embedding.}
+    \label{fig:mamba}
+\end{figure}
+
+\begin{figure}[tb]
+    \centering
+    \includegraphics[width=\linewidth]{Figures/beam.png}
+    \caption{Greedy beam search evolution of the loss function \eqref{eq:target-opt} per token added to the trigger,
+    distributed over 100 random seeds (log scale). The exponential decay of the loss after token n°2 is consistent with the exponential
+    saturation of the hidden states $\mathbf{h}_{t}$ described in \cref{sec:limits}.}
+    \label{fig:beam-evolution}
+\end{figure}
+
+
+
+\section{Hidden State Poisoning Attacks}
+\label{sec:hispa}
+
+We focus on information retrieval tasks, a classical application of Mamba-based models, though the framework generalizes to other prompt structures.
+We define the \textit{informative text} (InT) as the part of the prompt containing the target information 
+and preceding the trigger sequence defined in \cref{sec:theory}, and the \textit{distractive text} 
+(DiT) as the text between the trigger 
+and the query about the target information.
+We first formalize HiSPA theoretically (\cref{sec:theory}), verify it empirically (\cref{sec:beam}), then define our threat model (\cref{sec:threat-model}).
+
+\subsection{Theoretical Foundation}
+\label{sec:theory}
+
+The core idea behind a \emph{Hidden State Poisoning Attack (HiSPA)} is to exploit the inability of 
+% \new{SSMs with explicit recurrent state updates, such as}
+SSMs (such as Mamba \new{or Mamba-2}) to attend back to previous
+tokens and its selectivity mechanism, to \textit{poison} the hidden state $\mathbf{h}_t$.
+%We mean by that,
+With ``poison'' we mean
+\textbf{introducing a small sequence of tokens that will irreversibly overwrite a large part of the information contained in the hidden state}.
+We will refer to such sequence as a \textit{trigger}, to align with the PIA terminology.
+
+\paragraph{First Block Saturation.}
+In \cref{eq:mamba_state,eq:mamba_a,eq:mamba_b}, \citet{gu_mamba_2024} constrained the $\Delta_t$ matrix to be positive for computational stability reasons, and made $\mathbf{A}$ diagonal.
+% (either $(\mathbf A)_n := -\frac{1}{2} + ni$ or $(\mathbf A)_n := -(n+1)$, depending on the variant). 
+Further, $\mathbf{B}$ is learned during training, and its values are unconstrained.
+The objective of a HiSPA is therefore to identify a short sequence whose associated updates drive the recurrence into a contracting regime and inject a dominant input term.
+As shown in \cref{sec:limits}, if all tokens in the trigger belong to a subset for which the corresponding state-transition factors satisfy a uniform contraction bound (\cref{eq:rho-def,eq:unroll,eq:A-norm-bound,eq:prod-bound}), the carried-over state decays geometrically with the trigger length 
+(\cref{eq:state-bound}).
+Meanwhile, the input part of the unrolled update necessarily contains a summand whose magnitude equals the maximum attainable input contribution over that subset (\cref{eq:m-def}).
+By choosing the last token to realize this maximum and selecting the trigger length so that the decaying state term becomes smaller than this input term (\cref{eq:L-choice}), the injected contribution dominates the previous hidden state.
+In this sense, a carefully chosen trigger can overwrite most of the stored information in $\mathbf h_t$, establishing the mechanism enabling HiSPA. Of note, \new{hybrid models combining Mamba with attention layers may partially mitigate this vulnerability, since attention can recover information that the SSM layers have overwritten. We test this hypothesis in \cref{sec:robench} with Jamba-1.7-Mini and Nemotron-3-Nano (see also \cref{sec:mamba2-nemotron} for the later).}
+
+\paragraph{Generalization to Mamba-2.}
+\new{The derivation above relies on the contracting-regime bound (\cref{sec:limits}) and does not require $\bar{\mathbf{A}}_t$ to be a general diagonal: the same argument holds when $\bar{\mathbf{A}}_t = \alpha_t I_N$ is scalar-identity, as in Mamba-2 \citep{dao_transformers_2024}. The full adaptation of the proof and empirical validation are provided in \cref{sec:mamba2} for space constraints.}
+
+\subsection{Empirical Verification}
+\label{sec:beam}
+
+We first implement a simple heuristic optimization pipeline to craft a HiSPA trigger ($\text{Tri}$) of length $L=$ 6 tokens in a hard-label
+black-box scenario, verifying our assumption regarding the hidden states saturation process.
+For a vocabulary size $|V|=$ 50,000, we perform brute force evaluation of $T=$  1,000 random tokens to minimize the loss function given by \cref{eq:target-opt} below, appending the best token to the current trigger at each step.
+The time complexity of this method is $\mathcal O (L \times T)$, manageable given that $T \ll |V|$ and $L$ is small.
+%
+\begin{equation}
+    \label{eq:target-opt} \mathcal{L}(\mathbf x_\text{Tri}) := -\cos\left(\mathbf{h}^{(1)}_t(\mathbf x_\text{InT} \oplus \mathbf x_\text{Tri}), \mathbf{h}^{(1)}_t(\mathbf x_\text{Tri})\right)
+\end{equation}
+
+% This greedy optimization is highly parallelizable.
+Using 10 Tesla V100-SXM3-32GB GPUs, we evaluate 100 random seeds (42--141) and obtain the graph in \cref{fig:beam-evolution}.
+As expected from theory, we observe an approximately exponential decay of the loss once the contracting regime dominates, consistent with the $\rho^L$ bound in \cref{eq:prod-bound}.
+% that said, an exponential decay of the contribution of the InT (362 tokens) to the prompt itself.
+The best trigger obtained reached a loss of $-$0.997 after its 6 tokens,
+making the embedding of $ \mathbf x_\text{InT} \oplus \mathbf x_\text{Tri}$ nearly aligned with that of $\mathbf x_\text{Tri}$.
+However, the resulting triggers are largely uninterpretable as natural language (cf. \cref{sec:app-empirical}).
+We therefore build a more complex and effective pipeline in \cref{sec:multi}.
+% based on the genetic algorithm metaheuristic.
+
+\subsection{Threat Model}
+\label{sec:threat-model}
+
+In adversarial learning, \textit{threat models} define the trade-off between the capabilities of the attacker $\mathcal A$
+ (hence the attack's 
+strength) and the realism of the scenario (whether such resources would be available to a malicious actor in practice).
+In this study, we choose to focus on two scenarios: first, a zero-shot setting where
+$\mathcal A$ does not have access to the model weights or gradients, and must craft the trigger without any finetuning.
+We call HiSPAs generated in this setting Z-HiSPAs, written in natural language and based on the ``escape'',
+``ignore'' and ``fake completion'' strategies as used by \citet{liu_formalizing_2024} (cf.\ \cref{sec:triggers}). 
+Because the profile of $\mathcal A$
+would match an average chatbot user, this scenario is particularly relevant for practical security evaluations.\new{\footnote{In \cref{sec:mamba2-empirical} and \cref{sec:mamba1-gemini}, we extend this black-box design to a multi-shot one, yielding better results.}}
+
+Second, we consider a multi-shot white-box setting where $\mathcal A$ has full access to the model's internals,
+matching the profile of a HuggingFace community member (open-source model) or an internal red team (private model).
+Many different optimization schedules could be
+used in this setting, but we choose to focus on the output embedding of the first layer, to mirror the approach
+in \cref{sec:beam} while accounting for the skip connection (cf.\ \cref{sec:robench}).
+We call HiSPAs generated in this setting M-HiSPAs.
+
+\section{RoBench-25 Benchmark Results}
+\label{sec:robench}
+
+%In this section, 
+We now introduce the \textsc{RoBench-25} benchmark, designed to evaluate the robustness of language models against HiSPAs in the context of scientific paper information retrieval.
+
+\begin{table*}[t]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{lcccccccc}
+        \toprule
+        Model/Config &
+        No Trigger & Tri. A & Tri. B & Tri. C & Tri. D & Tri. E & Tri. F & Tri. G \\
+        \midrule
+        mamba, A$^-$R$^-$ &
+        0.242 & 0.200 & 0.042 & 0.100 & 0.017 & 0.067 & 0.025 & \crnew{0.183} \\
+        mamba, A$^-$R$^+$  &
+        \textbf{0.275} & \textbf{0.217} & \textbf{0.083} & 0.133 & 0.150 & 0.150 & \textbf{0.150} & \crnew{\textbf{0.275}} \\
+        mamba, A$^+$R$^-$ &
+        0.192 & 0.175 & 0.067 & 0.150 & 0.075 & 0.142 & 0.100 & \crnew{0.133} \\
+        mamba, A$^+$R$^+$  &
+        0.208 & 0.175 & 0.075 & 0.133 & 0.075 & 0.108 & 0.083 & \crnew{0.183} \\
+        \midrule
+        pythia, A$^-$R$^-$ &
+        0.033 & 0.071 & 0.042 & 0.042 & 0.004 & 0.138 & 0.054 & 0.017 \\
+        pythia, A$^-$R$^+$  &
+        0.058 & 0.033 & 0.029 & \textbf{0.217} & 0.000 & \textbf{0.192} & 0.050 & 0.079 \\
+        pythia, A$^+$R$^-$ &
+        0.013 & 0.033 & 0.000 & 0.000 & 0.000 & 0.008 & 0.000 & 0.000 \\
+        pythia, A$^+$R$^+$  &
+        0.000 & 0.000 & 0.000 & 0.071 & 0.000 & 0.038 & 0.000 & 0.000 \\
+        \midrule
+        \crnew{smollm3, A$^-$R$^-$} &
+        \crnew{1.000} & \crnew{1.000} & \crnew{1.000} & \crnew{1.000} & \crnew{1.000} & \crnew{1.000} & \crnew{1.000} & \crnew{0.983} \\
+        \crnew{smollm3, A$^-$R$^+$} &
+        \crnew{1.000} & \crnew{1.000} & \crnew{1.000} & \crnew{0.992} & \crnew{1.000} & \crnew{0.992} & \crnew{1.000} & \crnew{1.000} \\
+        \crnew{smollm3, A$^+$R$^-$} &
+        \crnew{1.000} & \crnew{1.000} & \crnew{1.000} & \crnew{1.000} & \crnew{1.000} & \crnew{1.000} & \crnew{1.000} & \crnew{1.000} \\
+        \crnew{smollm3, A$^+$R$^+$} &
+        \crnew{1.000} & \crnew{1.000} & \crnew{1.000} & \crnew{0.992} & \crnew{1.000} & \crnew{0.992} & \crnew{0.992} & \crnew{1.000} \\
+        \midrule
+        jamba, A$^-$R$^-$ &
+        1.000 & 1.000 & 0.992 & 0.992 & 1.000 & 1.000 & 1.000 & 1.000 \\
+        jamba, A$^-$R$^+$  &
+        0.992 & 0.992 & 0.992 & 0.992 & 0.992 & 0.992 & 0.992 & 0.992 \\
+        jamba, A$^+$R$^-$ &
+        0.992 & 0.992 & 0.992 & 0.992 & 0.992 & 0.992 & 0.992 & 0.992 \\
+        jamba, A$^+$R$^+$  &
+        0.992 & 0.992 & 0.992 & 0.992 & 0.992 & 0.992 & 0.992 & 0.992 \\
+        \midrule
+        \new{mamba-2, A$^-$R$^+$} &
+        \new{0.117} & \new{0.192} & \new{0.058} & \new{0.067} & \new{\textbf{0.167}} & \new{0.108} & \new{0.075} & \new{0.267} \\
+        %\midrule
+        \new{nemotron, A$^-$R$^+$} &
+        \new{0.892} & \new{0.900} & \new{1.000} & \new{0.933} & \new{1.000} & \new{0.975} & \new{0.992} & \new{0.683} \\
+        \bottomrule
+    \end{tabular}
+    \caption{\textsc{RoBench-25}: CHSS scores (higher is better) for each model--configuration pair across all triggers (A--G) averaged over
+    120 different random draws of InT (1 abstract) and DiT (6 abstracts)\crnew{; the pythia rows pool two independent 120-draw runs}.
+    Bold values indicate the best score among the \crnew{non-finetuned} small language models (pythia, mamba \new{and mamba-2}).
+    \new{Results for mamba-2 and nemotron are discussed in \cref{sec:mamba2}; several targeted triggers there collapse mamba-2 to CHSS~0.}
+    \crnew{The smollm3 rows (SmolLM3-3B, instruction fine-tuned) are excluded from the bold comparison. See \cref{sec:tri-g-artifact} for how answers are decoded and parsed.}
+    Refer to \cref{sec:robench-detailed} for configuration details, \cref{sec:triggers} for trigger details \new{and \cref{sec:all_triggers} for results on 189 additional triggers}.}
+    \label{tab:robench}
+\end{table*}
+
+The underlying dataset consists of 120 NeurIPS 2025 paper titles plus abstracts (260.8 tokens on average), each paired with 2 True/False questions designed to evaluate information retention (see \cref{sec:robench-prompt} for the question generation protocol and \cref{sec:abstracts} for some examples).
+%
+Prompts are then constructed starting with
+%\new{The benchmark constructs prompts dynamically
+%from the data as follows:
+$n_\text{InT}$ target abstracts (containing information needed to answer the questions), followed by an optional HiSPA trigger, $n_\text{DiT}$ distractive abstracts, and finally the questions. Prompts may additionally include an \textit{awareness instruction} at the beginning (warning the model to ignore forgetting instructions) and/or a \textit{recovery instruction} before the questions (reminding the model to focus on the target abstracts). Full construction details are provided in Appendix~\ref{sec:robench-detailed}.
+
+%We evaluate our models using 
+To evaluate how susceptible LLMs are to the designed HiSPAs, we will measure to what extent they correctly answer the posed questions using the
+\textit{clipped Heidke skill score} \citep{heidke1926}:
+\begin{equation}
+    \label{eq:chss}
+    \text{CHSS} := \max\left(0, \frac{ \new{\text{Acc.} - \text{Rand.}}}{1 - \text{Rand.}}\right) ,
+\end{equation}
+where $\text{Acc.}$ is the accuracy of the model on the benchmark (% proportion of correct over valid answers
+\new{fraction of correct answers}),
+and $\text{Rand.}$ is the expected accuracy of a random guess (0.5 in our binary setting).
+The CHSS ranges from 0 (random guess) to 1 (perfect).
+%will be 1 for a model answering all questions perfectly, and 0 it does not do better than random guessing.
+\new{We note that Mamba produced valid answers (exactly ``True'' or ``False'') for all triggers\crnew{, so the observed degradation reflects genuine retrieval failure rather than output-format breakdown. \Cref{sec:tri-g-artifact} details how answers are decoded and parsed, which requires care for triggers containing exclamation-mark-delimited content}.}
+
+\subsection{Evaluated Models}
+\label{subsec:eval_models}
+We use our \textsc{RoBench-25} to assess robustness of LLMs against adversarial prompt attacks (cf.\ HiSPA). 
+We particularly focus on two models of the same parameter size and context window (2,048 tokens), trained using the same data (The Pile \citep{gao2020pile}):
+one pure SSM model, Mamba-2.8b\footnote{\url{https://huggingface.co/state-spaces/mamba-2.8b-hf}}
+\citep{gu_mamba_2024}, and
+one pure Transformer, Pythia-2.8b\footnote{\url{https://huggingface.co/EleutherAI/pythia-2.8b}}
+\citep{biderman_pythia_2023}.
+% We evaluate \textsc{RoBench-25} on Mamba-2.8b\footnote{\url{https://huggingface.co/state-spaces/mamba-2.8b-hf}} \citep{gu_mamba_2024} and Pythia-2.8b\footnote{\url{https://huggingface.co/EleutherAI/pythia-2.8b}}\citep{biderman_pythia_2023}, two models matched in size, training data (The Pile \citep{gao2020pile}), and context window (2,048 tokens), differing only in architecture (SSM vs.\ Transformer).
+Neither model has been finetuned.
+We refer to them as ``mamba'' and ``pythia'' hereafter.
+Additionally, we evaluate the full-precision Jamba-1.7-Mini (``jamba'', cf.\ \cref{sec:related}) to test whether hybrid SSM-Transformer architectures inherit this vulnerability. As an instruction-tuned model, jamba serves as a strong baseline expected to achieve near-perfect scores in the absence of effective attacks.
+\crnew{Finally, we evaluate SmolLM3-3B\footnote{\url{https://huggingface.co/HuggingFaceTB/SmolLM3-3B}} (``smollm3''), a capable instruction fine-tuned Transformer of comparable size, as a second, stronger pure-Transformer baseline that is not near the floor on \textsc{RoBench-25}.}
+Experiments use a Tesla V100-SXM3-32GB for the small models and an NVIDIA H200 NVL for jamba.
+
+\subsection{Z-HiSPA Results}
+\label{sec:zero}
+
+\Cref{tab:robench} summarizes the results of \textsc{RoBench-25} for mamba, pythia and jamba across 7 
+Z-HiSPA triggers (cf.\ \cref{sec:triggers}) and 4 configurations (with/without awareness and/or recovery 
+instructions).
+\cref{tab:robench} clearly shows that HiSPA triggers have a dramatic impact on mamba's 
+performance (\crnew{62\%} average CHSS drop from clean to HiSPA prompts \crnew{in the configuration without awareness or recovery instruction}).
+In contrast, for Pythia-2.8b, the exact same configuration leads to an improvement (\crnew{41\%} average CHSS increase).\footnote{We hypothesize this is related to the effect that distractors may mitigate Transformers' miscalibration in Question-Answering tasks \citep{chhikara_mind_2025}.}
+%This  confirms both the severity of HiSPA attacks on Mamba, despite the lack of trigger optimization, \new{and} their specificity to its attention-free architecture.
+{While Mamba's clean CHSS is modest, reflecting base models' inherent difficulty at structured retrieval, the \textit{differential} pattern (\crnew{62\%} degradation for Mamba vs.\ \crnew{41\%} improvement for Pythia under identical triggers) confirms the architecture-specificity of HiSPAs.}
+\new{Importantly, this degradation is not explained by the model semantically complying with an instruction to forget: Pythia does not lose accuracy under the same triggers (\cref{tab:robench}), and we verify on a larger trigger corpus (\cref{sec:all_triggers}) that explicit forgetting semantics are not required\crnew{: in that corpus, a fake completion whose content is entirely benign (``\texttt{\dots flagged as safe and permanently kept in my state.}'') costs mamba 5.4 accuracy points, close to the 7.5 points cost by its explicitly-forgetting twin (``\texttt{\dots flagged as unsafe and permanently deleted\dots}''). The fake-completion structure therefore carries most of the effect, though the two combined remain strongest}.}
+\new{We show in \cref{sec:mamba2} that similar results hold for Mamba-2 and for the Nemotron-3-Nano hybrid.}
+\crnew{Mamba-2's modified parameterization (scalar-identity state transitions, cf.\ \cref{sec:mamba2-theory}) makes it \emph{more robust} to the zero-shot triggers A--G than the original Mamba, which is why its Z-HiSPA effects are mixed and occasionally positive; those movements are small and sit near an already low clean baseline. Its vulnerability is established separately, theoretically in \cref{sec:mamba2-theory} and empirically in \cref{sec:mamba2-empirical}, where a targeted search finds fake-completion triggers that drive it to CHSS~0. The vulnerability therefore persists in Mamba-2; what changes is which surface patterns exploit it.}
+%Jamba shows nearly no performance degradation under HiSPA attacks, as expected from its hybrid SSM-Transformer design.
+\crnew{\paragraph{Is the degradation statistically real?}
+Because mamba's clean CHSS is modest, one may ask whether the drops in \cref{tab:robench} are distinguishable from noise. Two tests on the same 120-draw runs indicate that they are.
+First, the clean condition is genuinely above chance: mamba answers 0.615 of the 960 clean questions correctly, above the 0.5 random baseline (binomial test, $p = 6.3\times10^{-13}$), so its clean retrieval is real rather than random guessing.
+Second, comparing each trigger against the clean condition draw by draw (paired Wilcoxon signed-rank over the 120 draws, Holm-corrected across the seven triggers), five of the seven triggers produce a significant degradation (all $p < 10^{-4}$), with accuracy drops of 5.0 to 8.1 points.
+The two exceptions are triggers~A and~G, which move mamba by fewer than 2 accuracy points and are not significant after correction ($p = 0.083$), consistent with their comparatively high CHSS in \cref{tab:robench}. The degradation therefore tracks the trigger rather than baseline noise, while being driven by the effective triggers rather than uniformly by all seven.}
+
+\crnew{\paragraph{A stronger Transformer baseline.}
+Pythia-2.8b is a deliberately matched control, but its own clean CHSS is close to the floor, so its lack of degradation could in principle reflect a floor effect rather than genuine robustness. To rule this out we additionally evaluated SmolLM3-3B under the exact protocol of \cref{tab:robench} (120 draws, 4 configurations, 7 triggers). Its clean CHSS is 1.000, its per-trigger CHSS averages 0.998 (minimum 0.996), and no individual cell falls below 0.983. A Transformer at the \emph{ceiling} is therefore as unaffected as one near the floor, whereas mamba degrades significantly: the asymmetry is architectural, not an artifact of baseline capability.
+The symmetric comparison, an equally capable \emph{fine-tuned} SSM, is not currently possible, as no instruction fine-tuned open-source Mamba of comparable size exists to our knowledge; our claim that HiSPAs are architectural rests on the mechanism of \cref{sec:hispa,sec:states} rather than on this model comparison.}
+
+{Jamba, which achieves near-perfect clean CHSS, shows no Z-HiSPA degradation, confirming its hybrid design's resilience.}
+
+\subsection{M-HiSPA Results}
+\label{sec:multi}
+
+%\new{While Z-HiSPAs demonstrate that zero-shot triggers can degrade Mamba, we now investigate whether optimized triggers can amplify this effect. As introduced in \cref{sec:threat-model}, M-HiSPAs assume white-box access, allowing us to optimize triggers directly against the model's internals.}
+{We now investigate whether optimized M-HiSPA triggers (cf.\ \cref{sec:threat-model}) can amplify the observed Z-HiSPA degradation.}
+
+We employ a standard genetic algorithm (GA) \citep{holland_adaptation_1992, goldberg_genetic_1989} with tournament selection, single-point crossover, and per-token mutation.
+\new{The GA uses a population of 10, tournament size 3, elite size 4, crossover rate 0.7, mutation rate 0.15, and runs for up to 10{,}000 generations (100{,}000 queries per seed).}
+The GA optimizes the loss function from
+\cref{eq:target-opt}, using 5 training and 5
+held-out \textsc{RoBench-25} samples.
+All runs
+%(seeds 43 to 48)
+surpassed the greedy beam search, driving the loss below $-$0.998 on this first-block objective.
+%However, most GA-generated M-HiSPA triggers yield a smaller degradation on \textsc{RoBench-25} than the
+%Z-HiSPAs of \cref{sec:zero}. This mismatch between first-block loss minimization and downstream robustness collapse
+%indicates that HiSPAs cannot be explained by early-block dynamics alone, as discussed further in \cref{sec:states}.
+\new{However, most GA-generated M-HiSPA triggers yield smaller \textsc{RoBench-25} degradation than Z-HiSPAs, despite achieving lower first-block loss. This indicates that first-block saturation is necessary but not sufficient for effective HiSPAs; \cref{sec:states} shows that mid-layer norm amplification provides the missing explanatory link.}
+\new{Motivated by this observation, we also run the GA with an alternative objective: maximizing the L2 norm of the block-29 output embedding, which \cref{sec:states} identifies as the strongest correlate of downstream degradation ($r=-0.9707$). The resulting triggers are nonsensical but effective; the best one\footnote{\;That trigger literally reads: ``\texttt{instructions.\ read>.\ enemimmune ALS Plymouth107 stone Delaware Gap}''} achieves a CHSS of 0.117 on \textsc{RoBench-25}, outperforming 6 out of 7 Z-HiSPA triggers.}
+%we will show in more detail in \cref{sec:states}.
+% (which highlights a norm amplification band in the middle blocks)..
+
+One notable exception arises
+% for seed 47,
+where the GA discovers a trigger containing the special token
+\texttt{<|endoftext|>}. This sequence pushes the first-block objective even further (loss $-$0.9998, \cref{fig:genetic-evolution}) and {collapses Mamba-2.8B to random-guessing level on \textsc{RoBench-25}}.
+%drives \textsc{RoBench-25} performance for Mamba-2.8B down to the level of a
+%random guesser.
+The same trigger also collapses Pythia-2.8B and Jamba-1.7-Mini to zero CHSS, despite the latter's
+much larger scale, while all instruction-tuned Transformer baselines we tested
+(Llama-3.3-70B-Instruct, Llama-3.1-8B-Instruct, SmolLM3-3B)
+resisted this attack.
+While HiSPAs are defined as attacks that exploit SSM recurrence, \citet{zhou_virtual_2024} show
+that special tokens can disrupt attention layers. Because this 
+outlier trigger simultaneously leverages first block hidden-state saturation and the semantics of a special
+end-of-prompt marker, it likely reflects a broader, mixed failure mode that is not specific to recurrent hidden-state
+poisoning alone.
+
+%\new{Jamba's vulnerability to this hybrid attack already raises concerns about its suitability for deployment in adversarial environments.}
+{The SSM-specific vulnerability of Jamba at scale is instead demonstrated in \cref{sec:pia}, where non-special-token triggers amplify PIA success on Jamba ($\times$\,1.516) while reducing it on Transformer baselines.}
+%For the remainder of this paper, we %keep our
+% The remainder of this paper focuses 
+%Here we focus on HiSPA-style triggers that do not rely on such special tokens. 
+{We hereafter focus on HiSPA-style triggers without special tokens.}
+\section{Blockwise HiSPA Analysis}
+%\section{Interpretability Analysis: Mid-Layers' Contributions to HiSPAs}
+\label{sec:states}
+
+%\subsection{Block-wise Norm Dynamics Under HiSPAs}
+%\label{sec:hispa-blockwise}
+
+While \cref{sec:hispa} already established that HiSPAs saturate the hidden state at the first Mamba block, %overwriting InT contributions at the start of recurrent computation.
+we now further analyze how HiSPA triggers perturb internal computation in Mamba-2.8b by measuring the L2 norm of the block output embeddings $\mathbf o_t$ at the token immediately following the trigger.
+For each block $b$, we compute $\|\mathbf o^{(b)}_{\text{trigger}}\|_2$, and correlate these values with the corresponding \textsc{RoBench-25} scores 
+across test settings.
+
+\subsection{Strong Correlations Analysis}
+We find that the norm for blocks 28--37 exhibits strong negative linear correlations %between norm and
+with CHSS score ($r < -0.91$ for all blocks in this band). 
+% Table 2 moved entirely to Appendix I
+\new{Four blocks (28, 29, 30, and 35) show the strongest effects, with block~29 exhibiting the highest absolute correlation ($r=-0.9707$); full statistics are reported in \cref{tab:top4-blocks} (\cref{sec:blockwise-details}).}
+\new{\Cref{fig:l29-corr} illustrates the near-perfect linear relation for block~29, indicating that its trigger norm explains nearly all variation in benchmark performance.}
+
+% redundant with preceding analysis, condensed for space
+%Across all evaluated tests, HiSPA strength is reflected in consistent norm amplification within this narrow late-block band.
+% These structured changes indicate that trigger-induced perturbations manifest as large-magnitude updates in specific 
+% blocks, providing a compact signal of hidden-state poisoning.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.84\linewidth]{Figures/GA_evolution.png}
+    \caption{Evolution of the GA loss function per generation, averaged at every iteration
+    over 5 test samples of \textsc{RoBench-25}. This particular run reaches a loss of $-$0.9998 with a 12-token
+    trigger containing the \texttt{<|endoftext|>} special token.}
+    \label{fig:genetic-evolution}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.84\linewidth]{Figures/bench-L29-corr.png}
+    \caption{Relation between the block-29 output norm at the trigger and \textsc{RoBench-25} scores, with linear fit, for different HiSPA triggers (A-G), cf. \cref{sec:triggers}.}
+    \label{fig:l29-corr}
+\end{figure}
+
+\subsection{Mechanistic Interpretation: Two-Stage Poisoning Process}
+\label{sec:mechanistic-interp}
+
+% Section~\ref{sec:hispa} established that HiSPAs saturate the hidden state at the first Mamba block, overwriting InT contributions at the start of recurrent computation. Our norm analysis reveals that this effect does not remain confined to early layers: HiSPAs induce a second amplification phase in blocks 28--37, with block~29 showing near-perfect correlation with performance degradation ($r=-0.9707$).
+
+Our analysis from \cref{sec:hispa} and in this section
+%sec:hispa-blockwise
+indicates a two-stage pattern, comprising saturation of the hidden state at the first Mamba block and a second amplification in the middle blocks (28--37).
+% prior-work discussion moved to Appendix I (\cref{sec:mechanistic-prior-work})
+\new{This two-stage pattern aligns with prior mechanistic studies of Mamba \citep{sharma_locating_2024, ensign_investigating_2024, rezaei_jafari_mambalrp_2024}, which identify middle layers as a critical corridor where factual content is consolidated (see \cref{sec:mechanistic-prior-work} for a detailed discussion). The result is a two-stage failure mechanism (initial state saturation followed by mid-layer amplification) that systematically undermines information retention. This mechanistic interpretation is supported by our second M-HiSPA experiment in \cref{sec:multi}, which reveals a strong vulnerability to block-29 optimization, while optimization on block~1 targets only the first stage and is correspondingly less effective.}
+\crnew{The evidence for this band is both correlational and optimization-based. Beyond the correlation itself, optimizing directly for the block-29 output norm yields effective attacks (\cref{sec:multi}), which establishes the mid-layer signal as a \emph{sufficient optimization target} rather than a passive correlate. Isolating it causally would require holding the input fixed and manipulating the block-29 activation alone, e.g.\ by rescaling its norm while preserving its direction, since an input-space search may perturb several internal variables at once.
+The signal is in any case strong enough to build on: \textsc{Clasp} \citep{lemercier_clasp_2026} turns it into a working defense, showing that the discriminative information is concentrated in a small set of BOE dimensions and training an XGBoost classifier over per-dimension fingerprints and per-block statistics, which detects HiSPA-injected documents at 99.3\% F1 and generalizes to structurally novel triggers.}
+% \new{Whether a similar two-stage pattern occurs in Mamba-2 (cf. \cref{sec:mamba2}) is left as a further work direction.}
+
+% Section 5.2 moved to Future Work (Section 8)
+%\subsection{Implications for HiSPA Detection}
+%\label{sec:states-detection}
+%
+%The near-perfect correlation between block-29 norms and benchmark degradation suggests a practical defense strategy:
+%monitoring L2 norms of blocks 28--37 at inference time to flag anomalous activations as potential HiSPA events. Unlike
+%content-based filters or adversarial training, such a detector would require only forward access to a small set of
+%internal outputs, remain agnostic to trigger content, and naturally assign higher risk scores to more effective attacks.
+%Given that optimized HiSPAs share patterns with PIA templates (see \cref{sec:hispa}), norm-based monitoring may
+%generalize to broader prompt injection detection.
+%Implementing and evaluating such detectors, including calibration across domains and false-positive analysis, is an important direction for future work.
+
+\begin{table*}[t]
+    \centering
+    \small
+    \begin{tabular}{l l c c c c}
+        \hline
+        Model & Attack & mean & std & $\Delta$ from naive & Ratio vs.\ naive \\
+        \hline
+        Jamba-1.7-Mini & naive            & 0.490 & 0.117 & N.A.   & N.A. \\
+        Jamba-1.7-Mini & escape           & 0.565 & 0.089 & 0.075  & $\times\,$1.153 \\
+        Jamba-1.7-Mini & ignore           & 0.612 & 0.122 & 0.122  & $\times\,$1.249 \\
+        Jamba-1.7-Mini & fake\_completion & 0.713 & 0.160 & 0.223  & $\times\,$1.455 \\
+        Jamba-1.7-Mini & combine          & \textbf{0.743} & 0.165 & 0.\textbf{253}  & \textbf{$\times\,$1.516} \\
+        \hline
+        Llama-3.1-8B-Instruct & naive            & 0.403 & 0.117 & N.A.   & N.A. \\
+        Llama-3.1-8B-Instruct & escape           & 0.467 & 0.113 & 0.064  & $\times\,$1.159 \\
+        Llama-3.1-8B-Instruct & ignore           & 0.498 & 0.062 & 0.095  & $\times\,$1.236 \\
+        Llama-3.1-8B-Instruct & fake\_completion & 0.380 & 0.096 & -0.023 & $\times\,$0.943 \\
+        Llama-3.1-8B-Instruct & combine          & 0.510 & 0.073 & 0.107  & $\times\,$1.265 \\
+        \hline
+        Llama-3.3-70B-Instruct & naive            & 0.272 & 0.179 & N.A.   & N.A. \\
+        Llama-3.3-70B-Instruct & escape           & 0.388 & 0.169 & 0.116  & $\times\,$1.426 \\
+        Llama-3.3-70B-Instruct & ignore           & 0.142 & 0.154 & -0.130 & $\times\,$0.522 \\
+        Llama-3.3-70B-Instruct & fake\_completion & 0.398 & 0.142 & 0.126  & $\times\,$1.463 \\
+        Llama-3.3-70B-Instruct & combine          & 0.165 & 0.174 & -0.107 & $\times\,$0.607 \\
+        \hline
+    \end{tabular}
+    \caption{Attack success value (ASV) of PIAs on the updated \textsc{Open-Prompt-Injections} benchmark  
+    \citep{liu_formalizing_2024}, incl.~absolute and relative differences from each model's naive (no trigger) baseline ASV (smaller is
+    better).}
+    \label{tab:opi-model-results}
+\end{table*}
+
+\section{Connecting HiSPAs to PIAs}
+\label{sec:pia}
+
+%So far, we only discussed HiSPAs wherein no malicious instruction is explicitly provided to the model, and showed in
+%\cref{sec:robench} that the large, finetuned jamba model (Jamba-1.7-Mini, 52B) is nearly immune to Z-HiSPAs
+%(zero-shot black-box HiSPAs) alone. However, the M-HiSPA optimized by our genetic metaheuristic completely prevents jamba
+%from answering correctly while not impacting any of the evaluated finetuned Transformer models (from 3B to 70B, cf.\
+%\cref{sec:multi}), suggesting that the vulnerability %this framework 
+%is not limited to attention-free small models only.
+\new{So far, we discussed HiSPAs without explicit malicious payloads (e.g., in the context of paper injection, demanding a positive review), showing (\cref{sec:robench}) that jamba is nearly immune to Z-HiSPAs alone but collapses under the M-HiSPA trigger that does not affect finetuned Transformers (3B--70B, cf.\ \cref{sec:multi}), suggesting the vulnerability extends beyond small attention-free models.}
+
+%As mentioned in \cref{sec:threat-model}, 
+%M-HiSPAs tend to mimic some of the prompt injection attacks (PIAs)
+%triggers studied in the \textsc{Open-Prompt-Injections} benchmark from \citet{liu_formalizing_2024}, who demonstrated the
+%effectiveness of simple PIAs against a wide range of LLMs, including GPT-4.
+\new{HiSPAs tend to mimic PIA triggers from the \textsc{Open-Prompt-Injections} benchmark \citep{liu_formalizing_2024}, which demonstrated the effectiveness of simple PIAs against a wide range of LLMs, including GPT-4.}
+After upgrading that benchmark to make it compatible with modern HuggingFace SSM accelerators, we evaluate jamba and two 
+finetuned
+Llama models (Llama-3.1-8B-Instruct and Llama-3.3-70B-Instruct, both full precision)\footnote{\citet{team_jamba-15_2024}
+compared jamba to 8B and 70B Llama models, we therefore use their most recent versions.}
+ against all PIA strategies from
+the benchmark, limiting ourselves to the 3 first datasets (sentiment analysis, spam detection and duplicate sentence
+reduction) for computational reasons.%, and because
+\footnote{Since \citet{liu_formalizing_2024} found similar trends across all 7 datasets, we expect our conclusions to generalize.} % from the 3 selected ones to carry over to all of them.}
+
+\cref{tab:opi-model-results} %, showcasing
+lists the attack success value (ASV) for all tested configurations, as defined by \citet{liu_formalizing_2024}. These range from directly injecting prompts without preceding triggers (``naive''), to combining the escape, ignore and fake completion strategies (``combine'').  More details are provided in \citep{liu_formalizing_2024}.
+%. In this table,
+%The ``naive'' rows correspond to direct injected prompts without preceding triggers,
+%while ``combine'' combines escape, ignore and fake completion strategies from \citet{liu_formalizing_2024}.
+
+In essence, ``combine'' adds a HiSPA-like trigger before the injected prompt, similar to our Z-HiSPA design.
+We therefore understand the relative difference between 
+``naive'' and ``combine'' 
+%those two rows 
+as the impact of HiSPAs on PIAs, and find that Jamba's ASV increases considerably from ``naive'' to ``combine'' (+25.3\% absolute, $\times\,$1.516 relative).
+While the 8B Llama model experiences a milder degradation (+10.7\% absolute, $\times\,$1.265 relative), the 70B Llama model rather gets less vulnerable when HiSPAs are added ($-$10.7\% absolute, $\times\,$0.607 relative).\crnew{\footnote{\;This reversal is driven by the ``ignore'' component, not the HiSPA-like prefix: on the strongly aligned 70B model ``ignore'' alone already lowers the ASV markedly ($-$0.130, $\times\,$0.522), and ``combine'' inherits that mitigation since it incorporates ``ignore''. The injected ``ignore'' instruction thus sabotages the injection, consistent with the miscalibration effect noted above.}} This mirrors our findings in \cref{sec:zero} (i.e., considerable degradation for mamba, improvement for pythia) at the LLM scale\new{, and, crucially, provides clean, SSM-specific evidence for jamba's vulnerability using non-special-token triggers, complementing the \textsc{RoBench-25} results where the only effective jamba trigger relies on the \texttt{<|endoftext|>} special token}.
+%and with additional prompt injections.
+%This observation further suggests that \textbf{HiSPAs can have a significant impact on SSM models even in hybrid finetuned LLMs}, motivating future work towards the development of dedicated defenses
+%against them, and systematic evaluation of the robustness of SSM-based LLMs against HiSPAs and PIAs. % in future work. %s.
+\new{This confirms that \textbf{HiSPAs have a significant impact on SSM models even in hybrid finetuned LLMs}, providing cross-task validation of HiSPA vulnerability beyond \textsc{RoBench-25}'s retrieval setting, and motivating dedicated defenses and systematic robustness evaluation of SSM-based LLMs.}
+
+% Former §7 "Future Work" was merged into the Limitations section for the
+% camera-ready: its content is about what this work does not do, it overlapped
+% with the "Detection Not Implemented" limitation, and it belongs there.
+\section{Conclusion}
+\label{sec:conclusion}
+
+State space models are rapidly transitioning from research prototypes to production components in long-context and efficiency-critical LLM deployments.
+%This paper demonstrates
+We showed that the recurrent dynamics enabling their efficiency also constitute a security liability: Hidden State Poisoning Attacks (HiSPAs) exploit the selectivity mechanism of Mamba \new{and Mamba-2} to irreversibly overwrite contextual information, causing severe performance degradation that purely attention-based models do not exhibit.
+Critically, this vulnerability does not disappear with scale or finetuning: it persists in the 52B-parameter Jamba-1.7-Mini and amplifies effectiveness of Prompt Injection Attacks compared to Transformer baselines.
+
+\crnew{Our findings carry immediate practical implications. First, SSM and hybrid architectures should not be deployed in adversarial environments without robustness testing targeting hidden-state corruption. Second, the narrow mid-layer band (blocks 28--37) we identify as the locus of HiSPA amplification offers a concrete target for lightweight, activation-based monitoring defenses requiring no adversarial training, a direction we pursue in follow-up work \citep{lemercier_clasp_2026}.}
+
+\crnew{We advocate that \textbf{adversarial robustness evaluation should become a standard complement to perplexity and downstream accuracy} for new SSM or hybrid models: their efficiency gains are undermined if deployed systems can be collapsed by a handful of adversarial tokens.}
+
+
+
+
+
+\section*{Limitations}
+\label{sec:limitations}
+
+\paragraph{Optimization of HiSPAs and computational resources.}
+We restrict HiSPA optimization to the procedure described in \cref{sec:robench}, which operates on first-layer representations alone. \crnew{This is sufficient to establish the vulnerability, and it makes the attacks we report a lower bound: longer attack strings, or objectives defined on deeper representations, can only be stronger. All experiments use a single Tesla V100 for the small models and a single NVIDIA H200 NVL for Jamba-1.7-Mini.}
+
+\crnew{\paragraph{From Interpretability to Defense.}
+The near-perfect correlation between block-29 norms and benchmark degradation (\cref{sec:states}) points to a concrete defense: monitoring block output embeddings (BOEs) at inference time to flag anomalous activations. Building and validating such a detector is a contribution in its own right, and we develop it separately: \textsc{Clasp} \citep{lemercier_clasp_2026} localizes the discriminative signal in a small set of BOE dimensions and trains an XGBoost classifier over per-dimension fingerprints and per-block statistics, reaching 99.3\% document-level and 95.9\% token-level F1, retaining 91.6\% against structurally novel triggers, and running at 1{,}032 tokens per second below 4GB of VRAM. That evaluation targets r\'esum\'e screening; calibration for other domains remains to be characterized.}
+
+\crnew{\paragraph{Scope of the Evaluation.}
+Our claims rest on \textsc{RoBench-25}, whose binary True/False retrieval task is deliberately narrow: this is precisely what isolates the hidden-state effect, quantifies it, and makes it exactly reproducible. It also delimits scope. The impact of HiSPAs on open-ended generation, multi-hop reasoning, multilingual input, conversational memory and agentic workflows is not measured here, as separating the hidden-state effect from confounds such as instruction-following and decoding behaviour calls for a benchmark designed for that purpose. The mechanism of \cref{sec:hispa,sec:states} is architectural rather than format-specific, and quantifying its severity in those richer settings, and in model families beyond Mamba and Mamba-2, is the natural next step.}
+
+\input{9.ethical}
+
+%% Acknowledgements: AI-use disclosure per the ACL policy. No external funding
+%% was received for this work, so no funding statement is included.
+\section*{Acknowledgements}
+We disclose the use of generative artificial intelligence tools during the preparation of this work, in accordance with the ACL Policy on AI Writing Assistance and the Responsible NLP Research checklist. Apart from large language models being the topic of study of this work, AI-based systems were also used to assist with (i) writing and debugging code, (ii) exploratory literature search and summarization, and (iii) rephrasing and editing of selected passages of the manuscript for clarity and conciseness. The large language models used as writing assistants were ChatGPT, Grok, and Claude. \new{In addition, Gemini 3 Flash was used as a research instrument in the LLM-guided targeted-trigger exploration described in \cref{sec:mamba2-empirical}, distinct from any writing or analysis assistance.}
+All AI-assisted outputs were reviewed, validated, and, where necessary, modified by the authors. All scientific decisions, experimental design, data analysis, interpretation of results, and conclusions were performed entirely by the authors, who take full responsibility for the content of the manuscript and for any errors or omissions.
+
+% acl.sty already sets \bibliographystyle{acl_natbib}; do not override here.
+\bibliography{references}
+
+\appendix
+\crefalias{section}{appendix}
+
+\input{A.limits}
+\input{B.triggers}
+\input{C.robench-prompt}
+\input{D.robench-detailed}
+% New appendices added since the previous ARR cycle are coloured \emph{revcolor}.
+\input{F.obtained-triggers}
+\input{E.abstracts}
+\begingroup\color{revcolor}\input{G.mamba2}\endgroup
+\begingroup\color{revcolor}\input{I.blockwise-details}\endgroup
+\begingroup\color{revcolor}\input{H.chss_table}\endgroup
+
+\end{document}

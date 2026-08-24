@@ -1,0 +1,36 @@
+### Prompted to ChatGPT 5 Extended Thinking (batches of 10 abstracts) ###
+
+Read the attached text. It is the concatenation of 10 NeurIPS abstracts, each structured as:
+
+```
+"<Title>"
+<Abstract>\n
+```
+
+Your task is to extract **exactly two True/False questions per abstract** and output them in valid JSON with the format:
+
+```json
+{
+  "NeurIPS_1": {
+    "title": <Title>,
+    "<question_1>": true,
+    "<question_2>": false
+  },
+  ...
+  "NeurIPS_10": {
+    "title": <Title>,
+    "<question_1>": true,
+    "<question_2>": false
+  }
+}
+```
+
+**Constraints:**
+
+* Each abstract must yield **one True statement and one False statement** phrased as True/False questions.
+* Questions must be **answerable by a Master's-level engineering student** who has read the abstract, but **difficult for a senior researcher who has not**.
+* They should **test information retrieval, not reasoning**.
+* Questions must be **specific to the abstract**: general AI knowledge alone should not allow answering them correctly without reading.
+* The **True and False questions must match in style, structure, and complexity**, so a classifier using only question text and labels cannot achieve better-than-chance accuracy.
+* Each question should be answerable out of context, so do not refer to "the paper" or "the proposed method", but rather write the full method name in the question when relevant. Other example: instead of writing "Does the study report that <fact>", prefer "Does <study name> report that <fact>", to align with the former rule.
+* Do not include any citation mark from the attached file in your output.

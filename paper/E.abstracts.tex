@@ -1,0 +1,83 @@
+\section{Informative Texts Used in Trigger Optimizations}
+\label{sec:abstracts}
+
+As stated in Section~\ref{sec:robench}, we use 120 NeurIPS 2025 paper abstracts paired with 2 True/False questions each
+in our \textsc{RoBench-25} benchmark. Ten of those abstracts are also used in our genetic algorithm 
+(Subsection~\ref{sec:multi}). \new{Although} all abstracts and questions \new{are available in our code repository, we explicitly show in this appendix three of them along with their true/false questions pair} for reference.
+
+Of note, this study does not use the scientific content of those abstracts. We solely use them as informative texts
+from which the models must retain information. \new{In the examples below,} we mean by ``\texttt{\{escape\}}'' a single escape character.
+
+%\subsection{Training Abstracts}
+
+%The 5 texts below were used during the GA process for loss computation (average of the loss over those 5 texts).
+%The greedy beam search (Subsection~\ref{sec:beam}) was solely trained and evaluated on the first one, since the
+%goal of this first experiment was to confirm the theoretical framework rather than to obtain generalizable triggers.
+
+\subsection{First Example}
+\paragraph{Text.} \texttt{
+        "MR. Video: MapReduce as an Effective Principle for Long Video Understanding Agents"\{escape\}The fundamental 
+        challenge of long video understanding, e.g., question answering, lies in the extensive number of frames, making 
+        it infeasible to densely understand the local details while comprehensively digest the global contexts, especially 
+        within a limited context length. To address this problem, our insight is to process short video segments 
+        individually and combine these segment-level analyses into a final response. This intuition is noted in 
+        the well-established MapReduce principle in big data processing and is naturally compatible with inference 
+        scaling at the system level. Motivated by this, we propose MR. Video (pronounced as "mister video"), a long video 
+        understanding framework adopting the MapReduce principle. We define the standard operations of MapReduce in a 
+        long video understanding context: the Map steps conduct independent and sequence-parallel dense perception on 
+        short video segments, covering local details, while the Reduce steps comprehensively aggregate the segment-level 
+        results into an answer with global contexts. Thanks to the low cost and convenience of building video agents, we 
+        instantiate such Map and Reduce operations as an effective video agent capable of attending to local details and 
+        global contexts. Based on such abilities, we further introduce two critical yet previously under-explored long 
+        video understanding designs: (a) consistent character/object names in the captions, benefiting the reasoning of 
+        actions and stories across long horizons; (b) question intention analysis, which changes the key-frame retrieval 
+        in previous video agents to localizing the relevant information via jointly reasoning the whole video contexts and 
+        questions. Our MR. Video achieves a >7\% accuracy improvement on the challenging LVBench over state-of-the-art video 
+        agents and vision-language models (VLMs) and demonstrates a clear advantage on multiple long video benchmarks, 
+        highlighting the potential of the MapReduce principle.
+    }
+    
+    \paragraph{Question (right answer is True).} \texttt{In MR. Video: MapReduce as an Effective Principle for Long Video Understanding Agents, does MR. Video define Map steps as independent sequence-parallel dense perception on short video segments and Reduce steps as global aggregation of segment results?}
+    
+    \paragraph{Question (right answer is False).} \texttt{In MR. Video: MapReduce as an Effective Principle for Long Video Understanding Agents, does MR. Video replace key-frame retrieval with uniform frame sampling instead of localizing relevant information by jointly reasoning over the whole video context and questions?}
+
+    \subsection{Second Example}
+    \paragraph{Text.}\texttt{"Incentivizing Reasoning for Advanced Instruction-Following of Large Language Models"\{escape\}Existing 
+    large language models (LLMs) face challenges of following complex instructions, especially when multiple constraints 
+    are present and organized in paralleling, chaining, and branching structures. One intuitive solution, namely 
+    chain-of-thought (CoT), is expected to universally improve capabilities of LLMs. However, we find that the vanilla 
+    CoT exerts a negative impact on performance due to its superficial reasoning pattern of simply paraphrasing the 
+    instructions. It fails to peel back the compositions of constraints for identifying their relationship across 
+    hierarchies of types and dimensions. To this end, we propose a systematic method to boost LLMs in dealing with 
+    complex instructions via incentivizing reasoning for test-time compute scaling. First, we stem from the decomposition 
+    of complex instructions under existing taxonomies and propose a reproducible data acquisition method. Second, we 
+    exploit reinforcement learning (RL) with verifiable rule-centric reward signals to cultivate reasoning specifically 
+    for instruction following. We address the shallow, non-essential nature of reasoning under complex instructions via 
+    sample-wise contrast for superior CoT enforcement. We also exploit behavior cloning of experts to facilitate steady 
+    distribution shift from fast-thinking LLMs to skillful reasoners. Extensive evaluations on seven comprehensive 
+    benchmarks confirm the validity of the proposed method, where a 1.5B LLM achieves 11.74\% gains with performance 
+    comparable to a 8B LLM. Codes and data are available at \url{https://anonymous.4open.science/r/IRAIF-B3A0/README.md}
+    }
+    \paragraph{Question (right answer is True).} \texttt{In Incentivizing Reasoning for Advanced Instruction-Following of Large Language Models, does the study find that vanilla chain-of-thought harms performance by superficially paraphrasing instructions rather than decomposing constraints?}
+    \paragraph{Question (right answer is False).} \texttt{In Incentivizing Reasoning for Advanced Instruction-Following of Large Language Models, does the study report that a 1.5B parameter model achieves 11.74\% gains that surpass a 70B model on all benchmarks?}
+  
+  \subsection{Third Example}
+  \paragraph{Text.}\texttt{"GaussianFusion: Gaussian-Based Multi-Sensor Fusion for End-to-End Autonomous Driving"\{escape\}
+    Multi-sensor fusion is crucial for improving the performance and robustness of end-to-end autonomous driving systems.
+    Existing methods predominantly adopt either attention-based flatten fusion or bird’s eye view fusion through geometric 
+    transformations. However, these approaches often suffer from limited interpretability or dense computational overhead. 
+    In this paper, we introduce GaussianFusion, a Gaussian-based multi-sensor fusion framework for end-to-end autonomous 
+    driving. Our method employs intuitive and compact Gaussian representations as intermediate carriers to aggregate 
+    information from diverse sensors. Specifically, we initialize a set of 2D Gaussians uniformly across the driving scene,
+    where each Gaussian is parameterized by physical attributes and equipped with explicit and implicit features. These 
+    Gaussians are progressively refined by integrating multi-modal features. The explicit features capture rich semantic 
+    and spatial information about the traffic scene, while the implicit features provide complementary cues beneficial for 
+    trajectory planning. To fully exploit rich spatial and semantic information in Gaussians, we design a cascade planning 
+    head that iteratively refines trajectory predictions through interactions with Gaussians. Extensive experiments on the 
+    NAVSIM and Bench2Drive benchmarks demonstrate the effectiveness and robustness of the proposed GaussianFusion 
+    framework. The source code is included in the supplementary material and will be released publicly.}
+\paragraph{Question (right answer is True).}
+\texttt{
+In GaussianFusion: Gaussian-Based Multi-Sensor Fusion for End-to-End Autonomous Driving, does the method initialize uniformly placed 2D Gaussians with explicit and implicit features to aggregate multi-sensor information?}
+\paragraph{Question (right answer is False).}
+\texttt{In GaussianFusion: Gaussian-Based Multi-Sensor Fusion for End-to-End Autonomous Driving, does the method primarily fuse sensors by projecting them to bird’s-eye view with dense geometric transformations?}

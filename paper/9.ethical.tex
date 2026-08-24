@@ -1,0 +1,13 @@
+\section*{Ethical Considerations}
+
+\paragraph{Dual-Use Nature of Adversarial Research.}
+This work identifies and characterizes a vulnerability in SSM-based language models. \crnew{Like all adversarial machine learning research, it carries dual-use risks: techniques that help defenders patch weaknesses can also be exploited by malicious actors. We believe responsible disclosure through peer-reviewed publication, rather than obscurity, better serves the community: public documentation lets developers, deployers and researchers assess risks and design more robust architectures, whereas withholding such findings would leave practitioners unaware of threats determined adversaries could independently discover.}
+
+\paragraph{Responsible Use of Benchmarks and Attack Code.}
+\crnew{We release \textsc{RoBench-25} and the associated evaluation code to facilitate reproducibility and further research, documented to emphasize that these resources are intended for defensive research, robustness evaluation and academic study, not for attacking production systems without authorization. We encourage researchers who discover further vulnerabilities using our tools to follow coordinated disclosure practices.}
+
+\new{\paragraph{Licenses of Used and Released Artifacts.}
+All pretrained models are accessed via their official HuggingFace pages under their respective open licenses (Apache 2.0 for Mamba, Mamba-2, Pythia and SmolLM3; Jamba Open Model License for Jamba-1.7-Mini; NVIDIA Open Model License for Nemotron-3-Nano; Llama Community License for the Llama variants). The Pile and \textsc{Open-Prompt-Injections} are released under permissive research licenses. \textsc{RoBench-25} and our evaluation code are released under CC-BY-4.0 and MIT respectively, with intended use restricted to defensive research as stated above.}
+
+\paragraph{No Human Subjects.}
+This study does not involve human participants, personal data or crowdsourced annotations. All benchmark abstracts are drawn from publicly available NeurIPS 2025 submissions.

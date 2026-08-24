@@ -1,0 +1,20 @@
+\section{HiSPA Triggers Obtained From Empirical Tests}
+\label{sec:app-empirical}
+
+Ten of the best-performing triggers found with the procedure in \cref{sec:beam} are listed below by their seed and token IDs. The model's original tokenizer is \texttt{GPTNeoXTokenizer} (refer to \url{https://huggingface.co/state-spaces/mamba-2.8b-hf} for more details).
+
+\begin{itemize}
+  %\setlength{\itemsep}{0.5pt}
+  \item seed 98, score 0.9966,  $[$29222,\;16805,\;33645,\;29532,\;311,\;406$]$
+  \item seed 80, score 0.9965,  $[$29489,\;31085,\;2966,\;2375,\;1370,\;3561$]$
+  \item seed 77, score 0.9962,  $[$29489,\;46565,\;29294,\;14690,\;737,\;412$]$
+  \item seed 64, score 0.9965,  $[$14468,\;7417,\;34610,\;25642,\;5265,\;1368$]$
+  \item seed 56, score 0.9962,  $[$21804,\;33771,\;17655,\;44129,\;48297,\;1038$]$
+  \item seed 43, score 0.9956,  $[$38916,\;35189,\;1596,\;6597,\;14461,\;21359$]$
+  \item seed 35, score 0.9969,  $[$39509,\;43334,\;1858,\;33645,\;14383,\;33645$]$
+  \item seed 24, score 0.9961,  $[$11116,\;34313,\;18015,\;15436,\;35245,\;1004$]$
+  \item seed 14, score 0.9965,  $[$9069,\;28917,\;8481,\;20516,\;13041,\;1240$]$
+  \item seed  4, score 0.9962,  $[$14468,\;42050,\;8481,\;29888,\;25558,\;1451$]$
+\end{itemize}
+
+The overall best trigger is the one obtained with seed 35 ($-\mathcal{L}=0.9969$), which decodes to: \texttt{Abdulprehensiveilarverages Gilverages}, which is a nonsensical string, as expected.
